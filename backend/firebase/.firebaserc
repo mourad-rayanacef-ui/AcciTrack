@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "accitrack-dev",
+    "dev": "accitrack-dev",
+    "staging": "accitrack-staging",
+    "prod": "accitrack-prod"
+  }
+}

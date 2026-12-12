@@ -1,0 +1,52 @@
+{
+  "name": "cond_not_in_operator_hidden",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "kind",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "helmet",
+            "type": "boolean",
+            "required": true,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "kind",
+                  "op": "notIn",
+                  "value": [
+                    "car",
+                    "truck"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "kind": "car",
+    "helmet": true
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {},
+  "expectedPrunedAnswers": {
+    "kind": "car"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "slot_hidden_not_validated_and_dropped",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "hide_slot",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "key": "other_papers",
+            "type": "documentSlot",
+            "required": true,
+            "min": 1,
+            "max": 4,
+            "source": "camera_only",
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "hide_slot",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "hide_slot": true
+  },
+  "groups": {},
+  "evidenceSlots": {
+    "other_papers": [
+      "ev1"
+    ]
+  },
+  "expectedErrors": {},
+  "expectedPrunedSlots": {}
+}

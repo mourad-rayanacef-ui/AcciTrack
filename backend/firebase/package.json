@@ -1,0 +1,7 @@
+{
+  "name": "accitrack-firebase",
+  "private": true,
+  "scripts": {
+    "emulators": "firebase emulators:start --project demo-accitrack --import=./emulator-data --export-on-exit"
+  }
+}

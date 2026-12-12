@@ -1,0 +1,60 @@
+{
+  "name": "cond_hidden_group_dropped",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "injuries",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "key": "injured",
+            "type": "group",
+            "min": 1,
+            "max": 5,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "injuries",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "items": [
+              {
+                "key": "name",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "injuries": false
+  },
+  "groups": {
+    "injured": [
+      {
+        "name": ""
+      }
+    ]
+  },
+  "evidenceSlots": {},
+  "expectedErrors": {},
+  "expectedPrunedGroups": {}
+}

@@ -1,0 +1,38 @@
+{
+  "name": "slot_below_min",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "scene_photos",
+            "type": "photoSlot",
+            "required": true,
+            "min": 2,
+            "max": 10,
+            "source": "camera_only"
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {},
+  "groups": {},
+  "evidenceSlots": {
+    "scene_photos": [
+      "ev1"
+    ]
+  },
+  "expectedErrors": {
+    "scene_photos": "evidence_min"
+  }
+}

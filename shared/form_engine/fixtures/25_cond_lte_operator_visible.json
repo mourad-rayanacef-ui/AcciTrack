@@ -1,0 +1,47 @@
+{
+  "name": "cond_lte_operator_visible",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "age",
+            "type": "integer",
+            "required": true
+          },
+          {
+            "key": "guardian",
+            "type": "text",
+            "required": true,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "age",
+                  "op": "lte",
+                  "value": 18
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "age": 18
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "guardian": "required"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "slot_valid",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "constat_front",
+            "type": "documentSlot",
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "source": "camera_only"
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {},
+  "groups": {},
+  "evidenceSlots": {
+    "constat_front": [
+      "ev1"
+    ]
+  },
+  "expectedErrors": {}
+}

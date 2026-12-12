@@ -1,0 +1,43 @@
+{
+  "name": "info_text_and_unknown_dropped",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "hint_1",
+            "type": "infoText",
+            "text": {
+              "en": "Info"
+            }
+          },
+          {
+            "key": "ok",
+            "type": "text",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "hint_1": "x",
+    "unknown_key": "y",
+    "ok": "hello"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {},
+  "expectedPrunedAnswers": {
+    "ok": "hello"
+  }
+}

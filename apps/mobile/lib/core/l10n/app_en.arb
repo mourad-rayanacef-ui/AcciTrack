@@ -1,0 +1,1066 @@
+{
+  "@@locale": "en",
+  "appTitle": "AcciTrack",
+  "protoRibbon": "PROTO",
+  "commonSave": "Save",
+  "commonCancel": "Cancel",
+  "commonNext": "Next",
+  "commonBack": "Back",
+  "commonRetry": "Retry",
+  "commonDone": "Done",
+  "commonEdit": "Edit",
+  "commonDelete": "Delete",
+  "commonConfirm": "Confirm",
+  "commonClose": "Close",
+  "commonLoading": "Loading...",
+  "roleDriver": "Driver",
+  "roleAdjuster": "Adjuster",
+  "roleTowDriver": "Tow Operator",
+  "roleAdmin": "Admin",
+  "tabHome": "Home",
+  "tabClaims": "Claims",
+  "tabEmergency": "Emergency",
+  "tabStorage": "Storage",
+  "tabSettings": "Settings",
+  "tabQueue": "Queue",
+  "tabInbox": "Inbox",
+  "tabJobs": "Jobs",
+  "tabHistory": "History",
+  "tabStats": "Statistics",
+  "tabCases": "Cases",
+  "galleryTitle": "Design System Gallery",
+  "galleryButtons": "Buttons",
+  "galleryChips": "Status Chips",
+  "galleryPlates": "Plate Badges",
+  "galleryFields": "Text Fields",
+  "gallerySkeletons": "Skeletons",
+  "galleryStates": "Async & Empty States",
+  "galleryTimeline": "Stepper Timeline",
+  "offlineBannerMessage": "You are currently offline. Actions will be synced when connected.",
+  "emptyStateDefaultTitle": "No items yet",
+  "emptyStateDefaultSubtitle": "When data is available, it will show up here.",
+  "errorStateDefaultTitle": "Something went wrong",
+  "errorStateDefaultSubtitle": "We could not complete your request. Please try again.",
+  "errorNetwork": "Network connection error. Check your connection.",
+  "errorTimeout": "The operation timed out. Please try again.",
+  "errorUnauthenticated": "Your session has expired. Please sign in again.",
+  "errorPermissionDenied": "You do not have permission to perform this action.",
+  "errorNotFound": "The requested item was not found.",
+  "errorConflict": "A conflict occurred with the current state.",
+  "errorRateLimited": "Too many requests. Please wait before trying again.",
+  "errorEntitlementRequired": "This feature requires an active subscription.",
+  "errorValidation": "Please check the entered values and correct any errors.",
+  "errorSchemaOutdated": "The form definition has been updated. Please reload.",
+  "errorEvidenceHashMismatch": "Evidence image integrity verification failed.",
+  "errorEvidenceTooLarge": "The photo file exceeds the maximum allowed size (2 MB).",
+  "errorLocationUnavailable": "GPS location could not be determined.",
+  "errorClaimClosed": "This claim has already been closed and cannot be modified.",
+  "errorIllegalTransition": "This status change is not allowed.",
+  "errorTenantMismatch": "Access to another insurer's data is forbidden.",
+  "errorOfferTaken": "This tow request was already accepted by another operator.",
+  "errorOfferExpired": "The tow offer has expired.",
+  "errorMaintenance": "AcciTrack is undergoing scheduled maintenance.",
+  "errorUpdateRequired": "A newer version of AcciTrack is required to continue.",
+  "errorAppCheckFailed": "Device integrity verification failed.",
+  "errorUnknown": "An unexpected error occurred. Please try again later.",
+
+  "ac01SplashTitle": "AcciTrack",
+  "ac01SplashSubtitle": "Digital Accident & Insurance Companion",
+  "ac01SplashLoading": "Initializing application...",
+  "ac01SplashError": "Failed to start AcciTrack. Please verify your connection.",
+  "ac01SplashRetry": "Retry",
+
+  "ac02LanguageTitle": "Choose your language",
+  "ac02LanguageSubtitle": "اختر لغتك المفضلة • Choisissez votre langue",
+  "ac02LanguageArabic": "العربية (Arabic)",
+  "ac02LanguageFrench": "Français (French)",
+  "ac02LanguageEnglish": "English",
+  "ac02Feature1Title": "Instant Declaration",
+  "ac02Feature1Subtitle": "Complete your official constat declaration step-by-step with guided assistance.",
+  "ac02Feature2Title": "Verified Evidence",
+  "ac02Feature2Subtitle": "Capture timestamped, GPS-stamped accident photos directly into secure storage.",
+  "ac02Feature3Title": "Track in Real-time",
+  "ac02Feature3Subtitle": "Follow every stage of your claim from submission to insurer approval.",
+  "ac02Continue": "Continue",
+
+  "ac03LoginTitle": "Welcome to AcciTrack",
+  "ac03LoginSubtitle": "Choose how you would like to sign in to your account",
+  "ac03PhoneLoginTitle": "Driver Phone Sign-in",
+  "ac03PhoneLoginSubtitle": "Instant sign-in with your Algerian mobile number (+213)",
+  "ac03CompanyLoginTitle": "Company ID Sign-in",
+  "ac03CompanyLoginSubtitle": "For claims adjusters, fleet drivers & partners",
+  "ac03EmergencyNotice": "In an emergency? Access immediate roadside assistance without logging in.",
+  "ac03EmergencyAction": "Emergency Help",
+  "ac03ProtoBypass": "Quick Demo: Sign In as Karim (Driver)",
+
+  "ac11UpdateTitle": "Update Required",
+  "ac11UpdateSubtitle": "A newer version of AcciTrack is required to continue using the service.",
+  "ac11MaintenanceTitle": "Scheduled Maintenance",
+  "ac11MaintenanceSubtitle": "AcciTrack is currently undergoing scheduled maintenance. Please check back shortly.",
+  "ac11ActionUpdate": "Update AcciTrack",
+  "ac11ActionContact": "Contact Support",
+  "ac11VersionLabel": "Current version: 1.0.0",
+
+  "dr01Greeting": "Good morning",
+  "dr01UserName": "Amine",
+  "dr01HeroTitle": "I had an accident",
+  "dr01HeroSubtitle": "Get help, take photos, start your claim.",
+  "dr01QuickSceneTitle": "Scene photos",
+  "dr01QuickSceneSubtitle": "No typing",
+  "dr01QuickTowTitle": "Tow truck",
+  "dr01QuickTowSubtitle": "Find operators",
+  "dr01ContinueClaimHeader": "Continue your claim",
+  "dr01DaysLeftToDeclare": "{days} days left to declare",
+  "@dr01DaysLeftToDeclare": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "dr01StepOf": "Step {current} of {total}",
+  "@dr01StepOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "dr01DraftTitle": "Collision with a vehicle",
+  "dr01SavedAt": "Saved on this device at {time}",
+  "@dr01SavedAt": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "dr01ContinueClaimButton": "Continue claim",
+  "dr01EmergencyPrompt": "Need immediate accident or roadside assistance?",
+  "dr01EmergencyButton": "Emergency Help",
+  "dr01PrimaryVehicleTitle": "My Vehicle",
+  "dr01PolicyVerified": "Policy verified",
+  "dr01SubscriptionInfo": "AcciTrack Plus · until 30 Jun 2027",
+  "dr01SubscriptionActive": "Active",
+  "dr01NoVehicleTitle": "No vehicle registered",
+  "dr01NoVehicleSubtitle": "Add your primary vehicle to enable one-tap claims.",
+  "dr01AddVehicleButton": "Add Vehicle",
+  "dr01ActiveClaimTitle": "Active Claim",
+  "dr01NoActiveClaimTitle": "No active claims",
+  "dr01NoActiveClaimSubtitle": "You have no claims under review or awaiting information.",
+  "dr01NewClaimButton": "Declare an Accident",
+  "dr01SceneCaptureButton": "Take Scene Photos",
+  "dr01ViewAllClaims": "View all claims",
+
+  "dr02Title": "Emergency help",
+  "dr02DangerAlert": "If you are in danger, move to safety and call emergency services first.",
+  "dr02Police": "Police",
+  "dr02Gendarmerie": "Gendarmerie",
+  "dr02CivilProtection": "Civil protection",
+  "dr02Ambulance": "Ambulance",
+  "dr02WhatToDoTitle": "What to do now",
+  "dr02ChecklistStep1": "Switch on hazard lights and place the warning triangle.",
+  "dr02ChecklistStep2": "Check on everyone. Do not move an injured person.",
+  "dr02ChecklistStep3": "Take photos of the scene with the app.",
+  "dr02ChecklistStep4": "Exchange details and fill in the paper constat together.",
+  "dr02ChecklistStep5": "Do not admit fault. Describe only the facts.",
+  "dr02CallPolice": "Police Secours (17)",
+  "dr02CallGendarmerie": "Gendarmerie Nationale (1055)",
+  "dr02CallProtection": "Civil Protection (14)",
+  "dr02CallAmbulance": "SAMU Ambulance (115)",
+  "dr02ChecklistTitle": "What to do right now",
+  "dr02Step1": "1. Turn on hazard lights and ensure all passengers are safe.",
+  "dr02Step2": "2. Put on reflective safety vests and place the warning triangle.",
+  "dr02Step3": "3. Check for any injuries and call 14 or 115 immediately if needed.",
+  "dr02Step4": "4. Take photos of both vehicles, plates, and the full scene.",
+  "dr02Step5": "5. Fill out the joint accident declaration (constat).",
+  "dr02ActionScene": "Take scene photos",
+  "dr02ActionTow": "Request a tow",
+  "dr02OfflineCallDirect": "Emergency numbers work offline without mobile data.",
+
+  "pp08Title": "Offline Notice",
+  "pp08NoConnectionTitle": "No connection",
+  "pp08NoConnectionMessage": "You can keep taking photos and filling your claim. Everything is sent when you are online. A tow needs a connection, so call for help now:",
+  "pp08CivilProt": "Civil prot.",
+  "pp08OkButton": "OK",
+  "pp08Subtitle": "You are currently working offline without internet access. Actions will sync automatically when connectivity is restored.",
+  "pp08DirectNumbersTitle": "Direct Emergency Lines",
+  "pp08Close": "Close",
+
+  "dr11Title": "My storage",
+  "dr11PhotoCountSubtitle": "{count} photos · kept on this device",
+  "@dr11PhotoCountSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dr11StorageNotice": "Only photos taken in AcciTrack are kept here. They cannot be imported or edited.",
+  "dr11FilterAll": "All",
+  "dr11FilterScene": "Scene",
+  "dr11FilterPlate": "Plate",
+  "dr11FilterDamage": "Damage",
+  "dr11FilterConstat": "Constat",
+  "dr11FilterOther": "Other",
+  "dr11FilterOtherParty": "Other party",
+  "dr11FilterDocument": "Document",
+  "dr11RetentionWarning": "Photos are retained for 30 days unless linked to a submitted claim.",
+  "dr11BadgeUsed": "Used",
+  "dr11DaysLeft": "{days} days",
+  "@dr11DaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "dr11ExpiringWarning": "{count} photos will be removed in {days} days if unused.",
+  "@dr11ExpiringWarning": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "dr11EmptyTitle": "No stored photos",
+  "dr11EmptySubtitle": "Photos taken in-app will appear here for 30 days.",
+  "dr11AddPhotoButton": "Take Photo",
+  "dr11TakeAPhotoButton": "Take a photo",
+
+  "dr12Title": "Photo Details",
+  "dr12ScenePhoto": "Scene photo",
+  "dr12FieldType": "Type",
+  "dr12FieldVehicle": "Vehicle",
+  "dr12FieldPlate": "Plate",
+  "dr12FieldPlace": "Place",
+  "dr12FieldStatus": "Status",
+  "dr12StatusNotUsed": "Not used in a claim",
+  "dr12StatusUsed": "Used in a claim",
+  "dr12IntegrityNote": "Original photo. Time and place were recorded by the app and cannot be changed.",
+  "dr12MetadataTitle": "Evidence Stamp & Metadata",
+  "dr12CapturedAt": "Captured: {date}",
+  "@dr12CapturedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dr12Location": "GPS Location: {lat}, {lng}",
+  "@dr12Location": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "dr12Vehicle": "Vehicle: {vehicle}",
+  "@dr12Vehicle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "dr12Hash": "Original SHA-256: {hash}",
+  "@dr12Hash": {
+    "placeholders": {
+      "hash": {
+        "type": "String"
+      }
+    }
+  },
+  "dr12ActionAttach": "Attach to a claim",
+  "dr12ActionDelete": "Delete photo",
+
+  "pp03Title": "Select from My Storage",
+  "pp03ChooseTitle": "Choose from My storage",
+  "pp03ForSlot": "For: {slot}",
+  "@pp03ForSlot": {
+    "placeholders": {
+      "slot": { "type": "String" }
+    }
+  },
+  "pp03SelectedNote": "{count} selected · only photos taken in AcciTrack are listed",
+  "@pp03SelectedNote": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pp03AttachCount": "Attach {count} photos",
+  "@pp03AttachCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pp03TakeNewPhoto": "Take a new photo",
+  "pp03Subtitle": "Choose a previously captured photo for this claim slot",
+  "pp03SelectAction": "Select Photo",
+  "pp03NoMatchingPhotos": "No matching photos found in My Storage.",
+
+  "pp11Title": "Delete this photo?",
+  "pp11DeleteTitle": "Delete this photo?",
+  "pp11DeleteSubtitle": "It will be removed from My storage for good. This photo is not used in any claim.",
+  "pp11DeletePhoto": "Delete photo",
+  "pp11KeepIt": "Keep it",
+  "pp11Message": "Are you sure you want to delete this photo? If it is already attached to an active claim, it cannot be deleted.",
+  "pp11ConfirmButton": "Delete",
+  "pp11CancelButton": "Keep Photo",
+
+  "dr13ModePlate": "Plate",
+  "dr13ModeScene": "Scene",
+  "dr13ModeDocument": "Document",
+  "dr13ModeOther": "Other",
+  "dr13PlateGuideText": "Fit the whole plate inside the frame",
+  "dr13DocGuideText": "Align document edges inside guidelines",
+  "dr13GpsAccuracy": "GPS: ±{meters}m",
+  "@dr13GpsAccuracy": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "dr13ShutterTooltip": "Capture photo",
+  "dr13PermissionButton": "Grant Camera Permissions",
+
+  "pp04Title": "Photo Verification",
+  "pp04RetakeButton": "Retake",
+  "pp04UsePhotoButton": "Use Photo",
+  "pp04QualityCheckPass": "Quality check passed: clarity and lighting verified.",
+  "pp04QualityCheckFail": "Quality check warning: photo may be blurry or poorly lit.",
+
+  "pp06Title": "Camera & Location Access",
+  "pp06Message": "AcciTrack captures photos exclusively through the in-app camera with tamper-evident timestamp and GPS location stamps for official insurance verification.",
+  "pp06GrantButton": "Enable Camera & GPS",
+  "pp06NotNowButton": "Not now",
+
+  "dr13TitlePlate": "Plate close-up",
+  "dr13TitleScene": "Scene overview",
+  "dr13TitleDocument": "Document photo",
+  "dr13TitleOther": "Other photo",
+  "dr13PhotoRequired": "1 photo required",
+  "dr13PhotosCaptured": "{count} photos captured",
+  "@dr13PhotosCaptured": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dr13ExpectedPlate": "Expected",
+  "dr13UseCount": "Use {count}",
+  "@dr13UseCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dr13FooterNotice": "Photos can only be taken here. Time and place are added automatically and cannot be edited.",
+  "pp04PlateReadable": "Is the plate readable?",
+  "pp04PhotoClear": "Is the photo clear?",
+  "pp04Subtitle": "{type} · photo {current} of {total}",
+  "@pp04Subtitle": {
+    "placeholders": {
+      "type": { "type": "String" },
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "pp04Retake": "Retake",
+  "pp04UsePhoto": "Use photo",
+  "pp06AllowCameraAccess": "Allow camera access",
+  "pp06CameraExplanation": "AcciTrack needs the camera to take evidence photos. Nothing is taken unless you press the shutter.",
+  "pp06AllowButton": "Allow camera",
+
+  "dr03Title": "My vehicles",
+  "dr03Subtitle": "Used to check your photos",
+  "dr03AddVehicle": "Add a vehicle",
+  "dr03Primary": "Primary",
+  "dr03Insurer": "Insurer",
+  "dr03Policy": "Policy",
+  "dr03PolicyVerified": "Policy verified",
+  "dr03ToBeVerified": "To be verified",
+  "dr03ExpiresInDays": "Expires in {days} days",
+  "@dr03ExpiresInDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "dr03ExpiresInMonths": "Expires in {months} months",
+  "@dr03ExpiresInMonths": {
+    "placeholders": {
+      "months": { "type": "int" }
+    }
+  },
+  "dr03Expired": "Expired",
+  "dr03FooterNotice": "These details are used only to compare your claim photos with your plate. Your insurer verifies the policy.",
+  "dr03EmptyTitle": "No vehicles yet",
+  "dr03EmptySubtitle": "Add your vehicle to start filing claims and tracking your policies.",
+  "dr03SetPrimary": "Set as primary",
+  "dr03Edit": "Edit vehicle",
+  "dr03Delete": "Delete vehicle",
+
+  "dr04TitleAdd": "Add a vehicle",
+  "dr04TitleEdit": "Edit vehicle",
+  "dr04PlateNumber": "Plate number",
+  "dr04PlateHint": "12345 116 16",
+  "dr04Make": "Make",
+  "dr04MakeHint": "Renault",
+  "dr04Model": "Model",
+  "dr04ModelHint": "Clio",
+  "dr04Year": "Year",
+  "dr04YearHint": "2021",
+  "dr04TechInspection": "Technical inspection (optional)",
+  "dr04TechInspectionHint": "dd/mm/yyyy",
+  "dr04InsuranceCompany": "Insurance company",
+  "dr04PolicyNumber": "Policy number",
+  "dr04PolicyNumberHint": "POL-2041",
+  "dr04PolicyExpires": "Policy expires",
+  "dr04PolicyExpiresHint": "dd/mm/yyyy",
+  "dr04PrimaryVehicle": "Primary vehicle",
+  "dr04PrimarySubtitle": "Used first when you start a claim.",
+  "dr04FooterNotice": "Your insurer will verify this policy. Changing the insurer or policy resets verification.",
+  "dr04SaveButton": "Save vehicle",
+  "dr04ErrorPlate": "Please enter a valid plate (e.g. 12345 116 16)",
+  "dr04ErrorMake": "Make is required",
+  "dr04ErrorModel": "Model is required",
+  "dr04ErrorYear": "Please enter a valid year",
+  "dr04ErrorInsurer": "Insurance company is required",
+  "dr04ErrorPolicy": "Policy number is required",
+  "dr04ErrorExpiry": "Expiry date is required",
+
+  "pp10Title": "Delete this vehicle?",
+  "pp10Message": "{vehicle} will be removed from your garage. Vehicles with an open claim cannot be deleted.",
+  "@pp10Message": {
+    "placeholders": {
+      "vehicle": { "type": "String" }
+    }
+  },
+  "pp10Confirm": "Delete vehicle",
+  "pp10Cancel": "Cancel",
+
+  "claimFormNewClaim": "New claim",
+  "claimFormStepOf": "Step {step} of 11 · Saved on this device",
+  "@claimFormStepOf": {
+    "placeholders": {
+      "step": { "type": "int" }
+    }
+  },
+  "claimFormSaved": "Saved on this device",
+  "claimFormNext": "Next",
+  "claimFormBack": "Back",
+  "claimFormSend": "Send claim",
+  "claimFormRequiredMissing": "{count} required items are missing.",
+  "@claimFormRequiredMissing": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pp02Title": "Leave the claim form?",
+  "pp02Message": "Your answers are saved on this device. You can continue later, within the declaration deadline.",
+  "pp02SaveExit": "Save and exit",
+  "pp02KeepFilling": "Keep filling",
+  "pp02Discard": "Discard this draft",
+  "dr14Title": "Accident location",
+  "dr14DragPin": "Drag the map to place the pin",
+  "dr14Address": "Address",
+  "dr14Suggested": "Suggested from the map. You can edit it.",
+  "dr14UseLocation": "Use this location",
+  "dr14GpsAccuracyPill": "GPS ±{accuracy} m",
+  "@dr14GpsAccuracyPill": {
+    "placeholders": {
+      "accuracy": { "type": "int" }
+    }
+  },
+  "reviewDeadlineStrip": "Declare within 7 days of the accident · 5 days left",
+  "reviewDeclaration": "I declare that the information given is true and complete.",
+  "reviewSignHere": "Sign here",
+  "reviewClear": "Clear",
+
+  "dr05Title": "My claims",
+  "dr05TabInProgress": "In progress",
+  "dr05TabClosed": "Closed",
+  "dr05EmptyTitle": "No claims in this tab",
+  "dr05EmptySubtitle": "When you report an accident, your claims will appear here.",
+  "dr05NewClaimButton": "New claim",
+  "dr05DeadlineDays": "{days} days left to declare",
+  "@dr05DeadlineDays": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "dr06Title": "Claim {claimNumber}",
+  "@dr06Title": {
+    "placeholders": {
+      "claimNumber": { "type": "String" }
+    }
+  },
+  "dr06TimelineSubmitted": "Submitted",
+  "dr06TimelineReview": "Under review",
+  "dr06TimelineAction": "Inspection / Info",
+  "dr06TimelineDecision": "Decision",
+  "dr06InfoRequestedBanner": "Action required: Additional information requested",
+  "dr06InfoReplyButton": "Reply now",
+  "dr06OfficeVisitBanner": "Office visit scheduled",
+  "dr06OfficeVisitButton": "View appointment",
+  "dr06SectionVehicle": "Vehicle & Insurance",
+  "dr06SectionEvidence": "Attached evidence",
+  "dr06AddDocumentsButton": "Add more documents",
+  "dr06SectionChat": "Adjuster discussion",
+  "dr06OpenChatButton": "Open chat",
+  "dr06WithdrawOption": "Withdraw claim",
+  "dr07Title": "Add documents",
+  "dr07Subtitle": "Add complementary photos or receipts to your claim.",
+  "dr07NotesLabel": "Document notes",
+  "dr07SubmitButton": "Send documents",
+  "dr08Title": "Information request",
+  "dr08AdjusterMessageTitle": "Adjuster's request",
+  "dr08YourReplyLabel": "Your response",
+  "dr08SendReplyButton": "Send response",
+  "dr09Title": "Office visit",
+  "dr09AppointmentWindow": "Appointment window",
+  "dr09BranchDetails": "Agency details",
+  "dr09DocumentsRequired": "Documents to bring",
+  "dr09AcknowledgeButton": "Acknowledge appointment",
+  "dr09AcknowledgedBadge": "Appointment confirmed",
+  "dr10Title": "Claim chat",
+  "dr10Placeholder": "Type a message...",
+  "dr10Send": "Send",
+  "pp05SentTitle": "Claim submitted!",
+  "pp05QueuedTitle": "Claim queued offline",
+  "pp05SentBody": "Your claim has been submitted to your insurer. Claim number: {claimNumber}",
+  "@pp05SentBody": {
+    "placeholders": {
+      "claimNumber": { "type": "String" }
+    }
+  },
+  "pp05QueuedBody": "You are currently offline. Your claim has been saved safely on your device and will be sent automatically once reconnected.",
+  "pp05ViewClaims": "View My Claims",
+  "pp12Title": "Confirm appointment",
+  "pp12Body": "Please confirm your availability for the scheduled appointment at the agency.",
+  "pp12Confirm": "I confirm",
+  "pp12Cancel": "Cancel",
+  "pp14Title": "Withdraw claim",
+  "pp14Warning": "A withdrawn claim cannot be reopened. You can file a new one while the declaration deadline is open.",
+  "pp14ReasonLabel": "Reason for withdrawal (optional)",
+  "pp14Confirm": "Withdraw claim",
+  "pp14Cancel": "Keep claim",
+
+  "dr15Title": "Notifications",
+  "dr15EmptyTitle": "No notifications yet",
+  "dr15EmptySubtitle": "Important claim updates and inspection alerts will appear here.",
+  "dr15MarkAllRead": "Mark all read",
+  "dr15LoadError": "Failed to load notifications",
+  "dr15Today": "TODAY",
+  "dr15Earlier": "EARLIER",
+  "dr15Yesterday": "Yesterday",
+  "dr15MarkReadFailed": "Could not update notification status",
+  "notifInfoRequestedTitle": "Action required",
+  "notifInfoRequestedBody": "Adjuster requested details for claim {claimNumber}",
+  "@notifInfoRequestedBody": {
+    "placeholders": {
+      "claimNumber": { "type": "String" }
+    }
+  },
+  "notifClaimApprovedTitle": "Claim approved",
+  "notifClaimApprovedBody": "Claim {claimNumber} has been approved.",
+  "@notifClaimApprovedBody": {
+    "placeholders": {
+      "claimNumber": { "type": "String" }
+    }
+  },
+
+  "dr16Title": "Settings",
+  "dr16SectionAccount": "Account",
+  "dr16EditProfile": "Edit profile",
+  "dr16MyVehicles": "My vehicles",
+  "dr16MySubscription": "Subscription",
+  "dr16SectionPreferences": "Preferences",
+  "dr16Language": "Language",
+  "dr16AppLock": "App PIN lock",
+  "dr16SectionLegal": "Legal & About",
+  "dr16PrivacyData": "Privacy & data",
+  "dr16HelpAbout": "Help & about",
+  "dr16Logout": "Log out",
+
+  "dr17Title": "Edit profile",
+  "dr17FullName": "Full name",
+  "dr17Phone": "Phone number",
+  "dr17Wilaya": "Wilaya / City",
+  "dr17LicenceNumber": "Driving licence number",
+  "dr17SaveButton": "Save changes",
+  "dr17SuccessNotice": "Profile updated successfully.",
+
+  "dr18Title": "Privacy & data",
+  "dr18ExportTitle": "Export my data",
+  "dr18ExportSubtitle": "Download a copy of your personal data and claim records.",
+  "dr18ExportButton": "Request data export",
+  "dr18ExportRequested": "Export request queued. You will be notified when ready.",
+  "dr18ClearCacheTitle": "Local cache",
+  "dr18ClearCacheSubtitle": "Clear temporary offline images and form drafts.",
+  "dr18ClearCacheButton": "Clear cache",
+  "dr18CacheCleared": "Local cache cleared.",
+  "dr18DeleteAccount": "Delete account",
+
+  "dr19Title": "Help & about",
+  "dr19FaqTitle": "Frequently Asked Questions",
+  "dr19Faq1Q": "How do I report an accident?",
+  "dr19Faq1A": "Tap 'New claim' on the home or claims screen. Complete the 11 steps and take required photos directly in the app camera.",
+  "dr19Faq2Q": "Can I use photos from my gallery?",
+  "dr19Faq2A": "No. To ensure authenticity and fraud prevention, AcciTrack only accepts photos captured live through the in-app camera or stored in My Storage.",
+  "dr19Faq3Q": "What happens when I am offline?",
+  "dr19Faq3A": "Your claim and photos are securely saved on your device. As soon as you regain internet connection, they are sent automatically.",
+  "dr19ContactSupport": "Contact support",
+  "dr19SupportEmail": "support@accitrack.dz",
+  "dr19AppVersion": "Version 0.1.0 (Proto)",
+
+  "ac12Title": "My subscription",
+  "ac12PlanName": "AcciTrack Driver Pro",
+  "ac12StatusNone": "No active subscription",
+  "ac12StatusActive": "Active",
+  "ac12StatusExpired": "Expired",
+  "ac12StatusGrace": "Grace period",
+  "ac12StatusSuspended": "Suspended",
+  "ac12NoRenewal": "No renewal date",
+  "ac12SoftWarning": "Subscription inactive. Running in grace mode.",
+  "ac12RenewalDate": "Renews on: {date}",
+  "@ac12RenewalDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "ac12ManagedNotice": "Your subscription is managed directly by your fleet manager or insurance company. No payments are processed in the app.",
+  "ac12FeaturesTitle": "Included benefits",
+  "ac12Feature1": "Unlimited accident declarations",
+  "ac12Feature2": "Cryptographic photo watermarking & tamper check",
+  "ac12Feature3": "Direct adjuster messaging",
+  "ac12Feature4": "Assistance & roadside towing coordination",
+
+  "pp07Title": "Subscription required",
+  "pp07Body": "An active subscription or employer entitlement is required to declare new claims. Please contact your fleet manager or insurer.",
+  "pp07ContactManager": "View subscription",
+  "pp07Close": "Close",
+
+  "pp09Title": "Log out?",
+  "pp09Body": "Are you sure you want to log out of AcciTrack? Unsaved drafts will remain safely on this device.",
+  "pp09Confirm": "Log out",
+  "pp09Cancel": "Cancel",
+
+  "pp13Title": "Session expired",
+  "pp13Body": "Your session has expired for your security. Please log in again to continue.",
+  "pp13Login": "Log in again",
+
+  "pp15Title": "Delete account?",
+  "pp15Body": "This action is permanent. All your local data, vehicles and profile information will be deleted. Open claims cannot be deleted.",
+  "pp15Confirm": "Delete my account",
+  "pp15Cancel": "Cancel",
+
+  "ac04Title": "Sign in with phone",
+  "ac04Subtitle": "Enter your Algerian mobile number to receive a verification code",
+  "ac04PhoneLabel": "Phone number",
+  "ac04PhoneHint": "0550 12 34 56",
+  "ac04SendCode": "Send Code",
+  "ac04UseCompanyId": "Sign in with Company ID instead",
+  "ac04InvalidPhone": "Please enter a valid Algerian mobile number (05, 06, or 07)",
+  "ac04CooldownMessage": "Please wait {seconds}s before requesting another code",
+  "@ac04CooldownMessage": {
+    "placeholders": {
+      "seconds": { "type": "int" }
+    }
+  },
+  "ac04RateLimited": "Too many verification requests. Please try again later.",
+
+  "ac05Title": "Verify Code",
+  "ac05Subtitle": "Enter the 6-digit code sent to {phone}",
+  "@ac05Subtitle": {
+    "placeholders": {
+      "phone": { "type": "String" }
+    }
+  },
+  "ac05CodeLabel": "Verification Code",
+  "ac05Verify": "Verify",
+  "ac05ResendCode": "Resend Code",
+  "ac05ResendIn": "Resend code in {seconds}s",
+  "@ac05ResendIn": {
+    "placeholders": {
+      "seconds": { "type": "int" }
+    }
+  },
+  "ac05InvalidCode": "Incorrect code. {remaining} attempts remaining.",
+  "@ac05InvalidCode": {
+    "placeholders": {
+      "remaining": { "type": "int" }
+    }
+  },
+  "ac05TooManyAttempts": "Too many incorrect attempts. Returning to phone entry...",
+  "ac05ChangePhone": "Change phone number",
+
+  "ac06Title": "Sign in with Company ID",
+  "ac06Subtitle": "Enter your company-issued identifier and access code",
+  "ac06IdLabel": "Company ID",
+  "ac06IdHint": "e.g. ADJ-001 or CUS-102",
+  "ac06CodeLabel": "Access Code",
+  "ac06CodeHint": "••••••••",
+  "ac06SignIn": "Sign In",
+  "ac06ForgotCode": "Forgot your access code?",
+  "ac06ForgotCodeBody": "Access codes are managed by your fleet manager or insurance company. Please contact your company administrator to request or reset your code.",
+  "ac06UsePhone": "Sign in with phone instead",
+  "ac06InvalidId": "Company ID cannot contain @ or be empty",
+
+  "ac07Title": "Consent & Privacy",
+  "ac07Subtitle": "Please review and accept our data processing terms",
+  "ac07TermsTitle": "Privacy Policy & Law 18-07 Compliance",
+  "ac07TermsBody": "AcciTrack collects only the data strictly necessary to process your automotive insurance claims. Photos are stamped with GPS and timestamp for integrity. Subscriptions are read-only and no payment details are handled.",
+  "ac07Checkbox": "I agree to the processing of my claim data and vehicle photos in accordance with Law 18-07.",
+  "ac07Accept": "Accept & Continue",
+  "ac07Decline": "Decline & Exit",
+
+  "ac08Title": "Complete Profile",
+  "ac08Subtitle": "Enter your personal details to complete account setup",
+  "ac08NameLabel": "Full Name",
+  "ac08NameHint": "e.g. Karim Benali",
+  "ac08LangLabel": "Preferred Language",
+  "ac08Continue": "Continue to App",
+  "ac08InvalidName": "Please enter a valid full name (at least 2 characters)",
+
+  "ac09Title": "Set up App PIN",
+  "ac09Subtitle": "Choose a 4-digit PIN to secure your claims and photos",
+  "ac09ConfirmSubtitle": "Confirm your 4-digit PIN",
+  "ac09TrivialPinError": "Choose a less predictable PIN (avoid 1234, 0000, etc.)",
+  "ac09MismatchError": "PINs do not match. Please try again.",
+  "ac09EnableBiometrics": "Enable biometric unlock",
+  "ac09Save": "Save PIN",
+  "ac09Skip": "Skip for now",
+
+  "ac10Title": "Enter your PIN",
+  "ac10Subtitle": "Unlock AcciTrack to continue",
+  "ac10WrongPin": "Incorrect PIN",
+  "ac10RemainingAttempts": "{count} attempts remaining",
+  "@ac10RemainingAttempts": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ac10LockedOut": "Too many failed attempts. Try again in {seconds}s",
+  "@ac10LockedOut": {
+    "placeholders": {
+      "seconds": { "type": "int" }
+    }
+  },
+  "ac10ForgotPin": "Forgot PIN?",
+  "ac10ForgotPinDialogTitle": "Reset PIN by signing out?",
+  "ac10ForgotPinDialogBody": "For your security, resetting your PIN requires signing in again. Your saved offline claims and photos on this device will be preserved.",
+  "ac10ForgotPinSignOut": "Sign out and reset",
+  "ac10UseBiometrics": "Use fingerprint / face",
+  "dr13OpenSettings": "Open Settings",
+  "dr13PermissionPermanentlyDenied": "Camera access is disabled in system settings. Enable it to take photos.",
+  "dr13GpsUnavailable": "GPS unavailable",
+  "dr13OfflineBanner": "Offline mode: photos are saved locally to My Storage",
+  "dr13SceneGuideText": "Capture the accident scene and road context",
+  "dr13OtherGuideText": "Fit damage area clearly inside guidelines",
+  "dr11AllVehicles": "All vehicles",
+  "dr11OfflineBanner": "Offline mode: showing photos stored on this device",
+  "pp11UsedWarning": "This photo is attached to a draft or claim. Deleting it will remove the attachment too.",
+  "dr13Done": "Done",
+  "dr13SceneLimitReached": "Maximum 20 photos per scene session",
+  "dr13SceneSavedTitle": "Scene photos saved",
+  "dr13SceneSavedSubtitle": "{count} photos saved to My Storage on this device.",
+  "@dr13SceneSavedSubtitle": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dr13StartClaimNow": "Start claim now",
+  "dr13Later": "Later",
+
+  "pp01Title": "New claim",
+  "pp01StepProgress": "Step {step} of {total} · Saved on this device",
+  "@pp01StepProgress": {
+    "placeholders": {
+      "step": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "pp01Back": "Back",
+  "pp01Next": "Next",
+  "pp01SendClaim": "Send claim",
+  "pp01DeadlineDaysLeft": "{days, plural, =0{Last day to declare} =1{1 day left to declare} other{{days} days left to declare}}",
+  "@pp01DeadlineDaysLeft": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "pp01DeadlineExpired": "Declaration deadline passed ({days}d overdue)",
+  "@pp01DeadlineExpired": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "pp01HitAndRunNote": "Hit-and-run selected: other vehicle details and papers are skipped.",
+  "pp01Camera": "Camera",
+  "pp01MyStorage": "My Storage",
+  "pp01Step10Reassurance": "Your notes are shown to your adjuster exactly as you type them. We do not add or change anything.",
+  "pp01Step10Optional": "Optional. You can leave this empty.",
+  "pp01Step11Subtitle": "Check everything. You can still edit any step.",
+  "pp01Step11SummaryTitle": "Summary of answers",
+  "pp01Step11Edit": "Edit",
+  "pp01Step11SignatureTitle": "Driver signature",
+  "pp01Step11SignatureSubtitle": "Sign below using your finger. This signature will be affixed to your joint accident declaration.",
+  "pp01Step11SignHint": "Sign here",
+  "pp01Step11Clear": "Clear",
+  "pp01Step11SignatureLimit": "Signature size limit (20 KB) reached.",
+  "pp01Step9Subtitle": "Take them here, or choose ones from My storage.",
+  "pp01Step9MissingCount": "{count, plural, =1{1 required item is missing.} other{{count} required items are missing.}}",
+  "@pp01Step9MissingCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "pp01SlotAddedProgress": "{count} added · at least {min}",
+  "@pp01SlotAddedProgress": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "min": { "type": "int" }
+    }
+  },
+  "pp01SlotDone": "Done · {count} / {max}",
+  "@pp01SlotDone": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "pp01SlotOptional": "{count} / {max} · optional",
+  "@pp01SlotOptional": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "pp01SlotRequiredChip": "Required ({count}/{min})",
+  "@pp01SlotRequiredChip": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "min": { "type": "int" }
+    }
+  },
+
+  "pp02Title": "Leave the claim form?",
+  "pp02Body": "Your answers are saved on this device. You can continue later, within the declaration deadline.",
+  "pp02SaveExit": "Save and exit",
+  "pp02KeepFilling": "Keep filling",
+  "pp02Discard": "Discard this draft",
+
+  "dr05DraftsHeader": "Saved drafts",
+  "dr05SubmittedHeader": "Submitted claims",
+  "dr05DraftStep": "Step {step} of 11",
+  "@dr05DraftStep": {
+    "placeholders": {
+      "step": { "type": "int" }
+    }
+  },
+  "dr05DraftResume": "Continue draft",
+
+  "notifPermTitle": "Allow deadline reminders",
+  "notifPermBody": "AcciTrack uses local notifications to remind you before your mandatory accident declaration deadline expires.",
+  "notifPermAllow": "Enable reminders",
+  "notifPermNotNow": "Not now",
+
+  "pp05SendingTitle": "Sending your claim...",
+  "pp05UploadProgress": "{uploaded} of {total} photos uploaded",
+  "@pp05UploadProgress": {
+    "placeholders": {
+      "uploaded": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "pp05SendingForm": "Registering claim with your insurer...",
+  "pp05QueuedOfflineSubtitle": "You are offline. Your claim and photos are saved safely and will upload automatically when you reconnect.",
+  "pp05EntitlementBlockedTitle": "Subscription required to submit",
+  "pp05EntitlementBlockedBody": "Your draft and photos remain safely saved in the queue. Once your plan is active, tap Retry to send.",
+  "pp05SendFailedTitle": "Could not send claim",
+  "pp05RetryButton": "Retry",
+  "pp05CloseButton": "Close",
+  "dr05QueuedHeader": "Queued & sending",
+  "dr05EntitlementBadge": "Subscription required",
+  "dr05LoadError": "Failed to load claims",
+  "dr05LoadMoreError": "Could not load more claims",
+  "dr05StatusSubmitted": "Submitted",
+  "dr05StatusAwaitingReview": "New",
+  "dr05StatusUnderReview": "In review",
+  "dr05StatusRequiresInfo": "Information requested",
+  "dr05StatusApproved": "Approved",
+  "dr05StatusRejected": "Rejected",
+  "dr05StatusClosed": "Closed",
+  "dr05StatusWithdrawn": "Withdrawn",
+  "dr05StatusDraft": "Draft",
+  "dr05DeclaredLateBadge": "Declared late",
+  "dr06DetailsTitle": "Claim Details",
+  "dr06NotFound": "Claim not found",
+  "dr06LoadError": "Failed to load claim details",
+  "dr06TimelineTitle": "Status timeline",
+  "dr06TimelineOfficeVisit": "Office visit",
+  "dr06PhotosCount": "{count} photos",
+  "@dr06PhotosCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dr06AddedLaterCount": "{count} added later",
+  "@dr06AddedLaterCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dr06ChatComingSoon": "Coming soon",
+  "dr06ChatComingSoonSubtitle": "Direct adjuster messaging will be available in the next update.",
+  "dr06AnswersTitle": "Claim answers",
+  "dr06AnswersSubtitle": "View what you sent",
+  "dr06AnswersEmpty": "No submitted answers found.",
+  "dr06DeadlineRemaining": "{days} days left to declare",
+  "@dr06DeadlineRemaining": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "dr06DeclaredLate": "Declared after 7-day deadline",
+  "dr06EventSubmitted": "Claim sent",
+  "dr06EventAwaitingReview": "Received by insurer",
+  "dr06EventUnderReview": "Under review",
+  "dr06EventRequiresInfo": "Information requested",
+  "dr06EventApproved": "Approved",
+  "dr06EventRejected": "Rejected",
+  "dr06EventClosed": "Closed",
+  "dr06EventWithdrawn": "Withdrawn",
+  "dr06EventEvidenceAdded": "Document added later",
+  "dr06EventIntegrityMismatch": "Photo check flagged",
+  "dr06AddedLaterBadge": "Added later",
+  "dr06SendingPhotoLabel": "Sending...",
+  "dr06AttachRollbackBanner": "Could not attach photo(s). Removed from claim.",
+  "dr07InfoBanner": "Photos you add now are marked added later and shown to your adjuster.",
+  "dr07TakePhotoTitle": "Take a photo now",
+  "dr07TakePhotoSubtitle": "With the in-app camera",
+  "dr07StorageGridTitle": "Or choose from My storage",
+  "dr07UnusedCount": "{count} unused",
+  "@dr07UnusedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dr07CategoryQuestion": "What are these?",
+  "dr07CatOtherPapers": "Other driver's papers",
+  "dr07CatDamage": "Damage",
+  "dr07CatOther": "Other",
+  "pp14ReasonMistake": "I made a mistake",
+  "pp14ReasonSettled": "Settled directly with the other driver",
+  "pp14ReasonNoLonger": "I no longer want to claim",
+  "pp14ReasonOther": "Other",
+  "pp14ErrorFailed": "Could not withdraw claim. Please check your connection and try again.",
+  "pp14WithdrawnSnackbar": "Claim withdrawn.",
+  "ad01Title": "Claims queue",
+  "ad01SearchHint": "Claim number or plate",
+  "ad01TabNew": "New · {count}",
+  "@ad01TabNew": { "placeholders": { "count": { "type": "int" } } },
+  "ad01TabMine": "Mine · {count}",
+  "@ad01TabMine": { "placeholders": { "count": { "type": "int" } } },
+  "ad01TabAll": "All · {count}",
+  "@ad01TabAll": { "placeholders": { "count": { "type": "int" } } },
+  "ad01FilterStatus": "Status",
+  "ad01FilterDate": "Date",
+  "ad01FilterBranch": "Branch",
+  "ad01FilterAll": "All",
+  "ad01ClearFilters": "Clear",
+  "ad01StatusNew": "New",
+  "ad01StatusAnswerReceived": "Answer received",
+  "ad01StatusInReview": "In review",
+  "ad01StatusInfoRequested": "Information requested",
+  "ad01StatusApproved": "Approved",
+  "ad01StatusRejected": "Rejected",
+  "ad01StatusClosed": "Closed",
+  "ad01StatusWithdrawn": "Withdrawn",
+  "ad01BadgeAddedLater": "Added later",
+  "ad01BadgeInjury": "Injury",
+  "ad01BadgeUnread": "{count} unread",
+  "@ad01BadgeUnread": { "placeholders": { "count": { "type": "int" } } },
+  "ad01TakeCaseCta": "Take this case",
+  "ad01EmptyTitle": "No claims in this queue",
+  "ad01EmptySubtitle": "Claims matching your insurer and filters will appear here.",
+  "ad01SentAgo": "Sent {ago}",
+  "@ad01SentAgo": { "placeholders": { "ago": { "type": "String" } } },
+  "ad01UpdatedAgo": "Updated {ago}",
+  "@ad01UpdatedAgo": { "placeholders": { "ago": { "type": "String" } } },
+  "ad02PlateCheckTitle": "Plate check",
+  "ad02PlateCheckSubtitle": "Compare by eye",
+  "ad02RegisteredInApp": "Registered in the app",
+  "ad02PlatePhotoLabel": "Plate photo",
+  "ad02PlateMatches": "Matches",
+  "ad02PlateMismatch": "Does not match",
+  "ad02PlateMatchedBadge": "Plate matches",
+  "ad02PlateMismatchedBadge": "Plate does not match",
+  "ad02PolicyTitle": "Policy {number}",
+  "@ad02PolicyTitle": { "placeholders": { "number": { "type": "String" } } },
+  "ad02PolicyToVerify": "To be verified",
+  "ad02PolicyVerified": "Verified",
+  "ad02PolicyRejected": "Rejected",
+  "ad02ConfirmPolicy": "Confirm policy",
+  "ad02PhotosTitle": "Photos · {count}",
+  "@ad02PhotosTitle": { "placeholders": { "count": { "type": "int" } } },
+  "ad02ViewAll": "View all",
+  "ad02TakenAtClaimTime": "Taken at claim time",
+  "ad02IntegrityMismatch": "Hash mismatch",
+  "ad02DeclaredFacts": "Declared facts",
+  "ad02InfoResponsesTitle": "Driver responses",
+  "ad02TimelineTitle": "Timeline",
+  "ad02ActionRequestInfo": "Request info",
+  "ad02ActionReject": "Reject",
+  "ad02ActionApprove": "Approve",
+  "ad02ActionClose": "Close claim",
+  "ad02ReadOnlyBanner": "Read-only view",
+  "ad02CallDriver": "Call driver",
+  "ad03PhotoCounter": "{type} · {index} of {total}",
+  "@ad03PhotoCounter": { "placeholders": { "type": { "type": "String" }, "index": { "type": "int" }, "total": { "type": "int" } } },
+  "ad03TakenLabel": "Taken",
+  "ad03UploadedLabel": "Server upload",
+  "ad03GpsLabel": "GPS",
+  "ad03DeclaredPlaceLabel": "Declared place",
+  "ad03DistanceFromPhoto": "{distance} from the photo",
+  "@ad03DistanceFromPhoto": { "placeholders": { "distance": { "type": "String" } } },
+  "ad03RegisteredPlateLabel": "Registered plate",
+  "ad03ButtonPlateMatches": "Plate matches",
+  "ad03ButtonDoesNotMatch": "Does not match",
+  "ad03GpsUnavailable": "Unavailable",
+  "pp19Title": "Take this case?",
+  "pp19Body": "{claimNumber} · {driverName} will be assigned to you, and the driver will see you as the adjuster.",
+  "@pp19Body": { "placeholders": { "claimNumber": { "type": "String" }, "driverName": { "type": "String" } } },
+  "pp19Confirm": "Take this case",
+  "pp19Cancel": "Cancel",
+  "pp20Title": "Request information",
+  "pp20ItemLabel": "Item {index}",
+  "@pp20ItemLabel": { "placeholders": { "index": { "type": "int" } } },
+  "pp20TypeAnswer": "Answer",
+  "pp20TypePhoto": "Photo",
+  "pp20ItemHint": "Describe what the driver needs to provide",
+  "pp20AddItem": "Add an item",
+  "pp20MessageLabel": "Message to the driver (optional)",
+  "pp20UseTemplate": "Use a template",
+  "pp20Send": "Send request",
+  "pp21Title": "Reject claim",
+  "pp21ReasonHeader": "REASON",
+  "pp21ReasonPolicyInvalid": "Policy not valid on the date",
+  "pp21ReasonPlateMismatch": "Plate does not match the photos",
+  "pp21ReasonDocsIncomplete": "Documents still incomplete",
+  "pp21ReasonNotCovered": "Not covered by the policy",
+  "pp21ReasonLate": "Declared after the deadline",
+  "pp21ReasonOther": "Other",
+  "pp21NoteLabel": "Note for the file (required)",
+  "pp21NoteHint": "At least 10 characters explaining the decision",
+  "pp21NoteValidation": "Please enter at least 10 characters.",
+  "pp21Notice": "The driver is told the decision and the reason.",
+  "pp21Confirm": "Reject claim",
+  "pp22Title": "Approve and schedule visit",
+  "pp22BranchLabel": "Branch",
+  "pp22DateLabel": "Date",
+  "pp22DocumentsLabel": "Documents to bring",
+  "pp22DocConstat": "Signed paper constat",
+  "pp22DocLicence": "Driving licence",
+  "pp22DocRegistration": "Registration card",
+  "pp22DocInsurance": "Insurance certificate",
+  "pp22InstructionsLabel": "Instructions (optional)",
+  "pp22AmountLabel": "Amount for the file (optional, DZD)",
+  "pp22RecordedOnly": "Recorded only. No money moves in the app.",
+  "pp22Confirm": "Approve and notify"
+}

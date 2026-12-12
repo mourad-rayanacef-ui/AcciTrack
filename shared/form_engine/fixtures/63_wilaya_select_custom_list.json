@@ -1,0 +1,38 @@
+{
+  "name": "wilaya_select_custom_list",
+  "now": "2026-06-15T14:30:00Z",
+  "wilayaCodes": [
+    "16",
+    "31"
+  ],
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "w",
+            "type": "singleSelect",
+            "optionsFrom": "wilayas",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "w": "25"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "w": "invalid_wilaya"
+  }
+}

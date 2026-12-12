@@ -1,0 +1,39 @@
+{
+  "name": "req_single_select_missing",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "side",
+            "type": "singleSelect",
+            "required": true,
+            "options": [
+              {
+                "value": "A"
+              },
+              {
+                "value": "B"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {},
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "side": "required"
+  }
+}

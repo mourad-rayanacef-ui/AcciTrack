@@ -1,0 +1,29 @@
+{
+  "initial": "submitted",
+  "states": [
+    "submitted",
+    "awaiting_review",
+    "under_review",
+    "requires_info",
+    "approved",
+    "rejected",
+    "closed",
+    "withdrawn"
+  ],
+  "transitions": [
+    { "from": "submitted",       "to": "awaiting_review", "actor": "system",   "guard": "evidence_checked" },
+    { "from": "awaiting_review", "to": "under_review",    "actor": "adjuster", "guard": "same_insurer" },
+    { "from": "under_review",    "to": "requires_info",   "actor": "adjuster", "guard": "info_items_present" },
+    { "from": "requires_info",   "to": "under_review",    "actor": "driver",   "guard": "all_items_answered" },
+    { "from": "under_review",    "to": "approved",        "actor": "adjuster", "guard": "office_visit_scheduled" },
+    { "from": "under_review",    "to": "rejected",        "actor": "adjuster", "guard": "reason_present" },
+    { "from": "approved",        "to": "closed",          "actor": "adjuster", "guard": "none" },
+    { "from": "rejected",        "to": "closed",          "actor": "system",   "guard": "after_window" },
+    {
+      "from": ["submitted", "awaiting_review", "under_review", "requires_info"],
+      "to": "withdrawn",
+      "actor": "driver",
+      "guard": "none"
+    }
+  ]
+}

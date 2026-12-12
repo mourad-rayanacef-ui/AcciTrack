@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "prod",
+  "FIREBASE_PROJECT_ID": "accitrack-prod",
+  "FUNCTIONS_REGION": "africa-south1",
+  "TILE_URL_TEMPLATE": ""
+}

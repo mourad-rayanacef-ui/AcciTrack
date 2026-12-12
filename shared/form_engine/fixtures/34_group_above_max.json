@@ -1,0 +1,51 @@
+{
+  "name": "group_above_max",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "witnesses",
+            "type": "group",
+            "min": 0,
+            "max": 2,
+            "items": [
+              {
+                "key": "name",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {},
+  "groups": {
+    "witnesses": [
+      {
+        "name": "A"
+      },
+      {
+        "name": "B"
+      },
+      {
+        "name": "C"
+      }
+    ]
+  },
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "witnesses": "group_max"
+  }
+}

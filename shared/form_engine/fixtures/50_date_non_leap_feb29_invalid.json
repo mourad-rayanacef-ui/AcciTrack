@@ -1,0 +1,33 @@
+{
+  "name": "date_non_leap_feb29_invalid",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "d",
+            "type": "date",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "d": "2025-02-29"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "d": "invalid_date"
+  }
+}

@@ -1,0 +1,58 @@
+# Monorepo .gitignore for AcciTrack
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# Android
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/android/app/build/
+*.keystore
+*.jks
+
+# iOS
+apps/mobile/ios/Flutter/Generated.xcconfig
+apps/mobile/ios/Flutter/flutter_export_environment.sh
+apps/mobile/ios/Pods/
+apps/mobile/ios/.symlinks/
+
+# Node / Backend
+node_modules/
+backend/firebase/functions/lib/
+backend/firebase/functions/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Firebase
+.firebase/
+*-debug.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+emulator-data/
+
+# Environment & Secrets (Never commit secrets)
+.env
+.env.*
+!.env.example
+!functions.env.example
+*.private.json
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local docs & design assets
+docs/
+design/
+*.zip

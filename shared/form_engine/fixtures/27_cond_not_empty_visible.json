@@ -1,0 +1,45 @@
+{
+  "name": "cond_not_empty_visible",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "vin",
+            "type": "text"
+          },
+          {
+            "key": "vin_check",
+            "type": "boolean",
+            "required": true,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "vin",
+                  "op": "notEmpty"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "vin": "VF100"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "vin_check": "required"
+  }
+}

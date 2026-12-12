@@ -1,0 +1,106 @@
+[
+  {
+    "name": "system transitions submitted -> awaiting_review when evidence_checked",
+    "from": "submitted",
+    "to": "awaiting_review",
+    "actor": "system",
+    "guards": ["evidence_checked"],
+    "expected": true
+  },
+  {
+    "name": "system cannot transition submitted -> awaiting_review without guard",
+    "from": "submitted",
+    "to": "awaiting_review",
+    "actor": "system",
+    "guards": [],
+    "expected": false
+  },
+  {
+    "name": "driver cannot transition submitted -> awaiting_review",
+    "from": "submitted",
+    "to": "awaiting_review",
+    "actor": "driver",
+    "guards": ["evidence_checked"],
+    "expected": false
+  },
+  {
+    "name": "adjuster transitions awaiting_review -> under_review with same_insurer",
+    "from": "awaiting_review",
+    "to": "under_review",
+    "actor": "adjuster",
+    "guards": ["same_insurer"],
+    "expected": true
+  },
+  {
+    "name": "adjuster transitions under_review -> requires_info with info_items_present",
+    "from": "under_review",
+    "to": "requires_info",
+    "actor": "adjuster",
+    "guards": ["info_items_present"],
+    "expected": true
+  },
+  {
+    "name": "driver transitions requires_info -> under_review when all_items_answered",
+    "from": "requires_info",
+    "to": "under_review",
+    "actor": "driver",
+    "guards": ["all_items_answered"],
+    "expected": true
+  },
+  {
+    "name": "adjuster transitions under_review -> approved with office_visit_scheduled",
+    "from": "under_review",
+    "to": "approved",
+    "actor": "adjuster",
+    "guards": ["office_visit_scheduled"],
+    "expected": true
+  },
+  {
+    "name": "adjuster transitions under_review -> rejected with reason_present",
+    "from": "under_review",
+    "to": "rejected",
+    "actor": "adjuster",
+    "guards": ["reason_present"],
+    "expected": true
+  },
+  {
+    "name": "adjuster transitions approved -> closed without guard",
+    "from": "approved",
+    "to": "closed",
+    "actor": "adjuster",
+    "guards": [],
+    "expected": true
+  },
+  {
+    "name": "system transitions rejected -> closed when after_window",
+    "from": "rejected",
+    "to": "closed",
+    "actor": "system",
+    "guards": ["after_window"],
+    "expected": true
+  },
+  {
+    "name": "driver can withdraw from submitted, awaiting_review, under_review, requires_info",
+    "from": "requires_info",
+    "to": "withdrawn",
+    "actor": "driver",
+    "guards": [],
+    "expected": true
+  },
+  {
+    "name": "driver cannot withdraw once approved or closed",
+    "from": "approved",
+    "to": "withdrawn",
+    "actor": "driver",
+    "guards": [],
+    "expected": false
+  },
+  {
+    "name": "adjuster cannot jump directly submitted -> approved",
+    "from": "submitted",
+    "to": "approved",
+    "actor": "adjuster",
+    "guards": ["office_visit_scheduled"],
+    "expected": false
+  }
+]

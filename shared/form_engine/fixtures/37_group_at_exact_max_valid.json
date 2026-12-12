@@ -1,0 +1,46 @@
+{
+  "name": "group_at_exact_max_valid",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "witnesses",
+            "type": "group",
+            "min": 1,
+            "max": 2,
+            "items": [
+              {
+                "key": "name",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {},
+  "groups": {
+    "witnesses": [
+      {
+        "name": "Ali"
+      },
+      {
+        "name": "Sara"
+      }
+    ]
+  },
+  "evidenceSlots": {},
+  "expectedErrors": {}
+}

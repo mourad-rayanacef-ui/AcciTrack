@@ -1,0 +1,33 @@
+{
+  "name": "plate_bad_wilaya_99",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "pl",
+            "type": "plate",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "pl": "12345-116-99"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "pl": "invalid_wilaya"
+  }
+}

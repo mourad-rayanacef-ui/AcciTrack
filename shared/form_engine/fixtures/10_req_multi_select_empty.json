@@ -1,0 +1,41 @@
+{
+  "name": "req_multi_select_empty",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "circ",
+            "type": "multiSelect",
+            "required": true,
+            "options": [
+              {
+                "value": "1"
+              },
+              {
+                "value": "2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "circ": []
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "circ": "required"
+  }
+}

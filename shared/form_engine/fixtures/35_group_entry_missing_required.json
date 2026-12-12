@@ -1,0 +1,56 @@
+{
+  "name": "group_entry_missing_required",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "witnesses",
+            "type": "group",
+            "min": 0,
+            "max": 3,
+            "items": [
+              {
+                "key": "name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "key": "age",
+                "type": "integer",
+                "validation": {
+                  "min": 0,
+                  "max": 120
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {},
+  "groups": {
+    "witnesses": [
+      {
+        "name": "",
+        "age": 130
+      }
+    ]
+  },
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "witnesses": "group_incomplete",
+    "witnesses.0.name": "required",
+    "witnesses.0.age": "max_value"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "accitrack-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "create-staff": "node --experimental-strip-types create_staff.ts",
+    "assign-subscription": "node --experimental-strip-types assign_subscription.ts",
+    "advance-claim": "node --experimental-strip-types advance_claim.ts",
+    "seed-dev": "node --experimental-strip-types seed_dev.ts",
+    "publish-schema": "node --experimental-strip-types publish_form_schema.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

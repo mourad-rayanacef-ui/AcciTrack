@@ -1,0 +1,35 @@
+{
+  "name": "text_min_length_fail",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "code",
+            "type": "text",
+            "validation": {
+              "minLength": 4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "code": "abc"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "code": "min_length"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "channels": {
+    "claim_sent": "claims",
+    "status_changed": "claims",
+    "evidence_added": "claims",
+    "info_requested": "claims",
+    "visit_scheduled": "claims",
+    "visit_reminder": "reminders",
+    "chat_message": "chat",
+    "tow_offer": "tow",
+    "tow_status": "tow",
+    "subscription_expiring": "reminders",
+    "policy_expiry": "reminders"
+  },
+  "statuses": {
+    "submitted": "Envoyé",
+    "awaiting_review": "Nouveau",
+    "under_review": "En cours d'examen",
+    "requires_info": "Informations demandées",
+    "approved": "Approuvé",
+    "rejected": "Refusé",
+    "closed": "Clôturé",
+    "withdrawn": "Retiré"
+  },
+  "templates": {
+    "claim_sent": {
+      "title": "Dossier envoyé",
+      "body": "Votre dossier {claimNumber} a été reçu et est en cours de vérification."
+    },
+    "status_changed": {
+      "title": "Mise à jour · {claimNumber}",
+      "body": "Le statut de votre dossier est maintenant : {statusLabel}."
+    },
+    "evidence_added": {
+      "title": "Nouveaux documents ajoutés",
+      "body": "{count} document(s) ajouté(s) au dossier {claimNumber}."
+    },
+    "info_requested": {
+      "title": "Informations demandées",
+      "body": "{claimNumber} · Votre gestionnaire demande des précisions."
+    },
+    "visit_scheduled": {
+      "title": "Visite en agence planifiée",
+      "body": "Dossier {claimNumber} approuvé. Consultez votre rendez-vous."
+    },
+    "subscription_expiring": {
+      "title": "Rappel d'abonnement",
+      "body": "{planName} · {message}"
+    },
+    "subscription_expiring_7d": {
+      "title": "Votre forfait expire dans 7 jours",
+      "body": "{planName} · Demandez le renouvellement à votre assureur."
+    },
+    "subscription_expiring_1d": {
+      "title": "Votre forfait expire demain",
+      "body": "{planName} expire dans 1 jour. Contactez votre assureur."
+    },
+    "subscription_expired": {
+      "title": "Abonnement expiré",
+      "body": "{planName} a expiré. Vos dossiers existants restent accessibles."
+    },
+    "policy_expiry_30d": {
+      "title": "Police d'assurance · 30 jours",
+      "body": "La police du véhicule {plate} expire dans 30 jours."
+    },
+    "policy_expiry_7d": {
+      "title": "Police d'assurance · 7 jours",
+      "body": "La police du véhicule {plate} expire dans 7 jours."
+    }
+  }
+}

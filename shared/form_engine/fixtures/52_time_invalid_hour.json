@@ -1,0 +1,33 @@
+{
+  "name": "time_invalid_hour",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "t",
+            "type": "time",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "t": "25:00"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "t": "invalid_time"
+  }
+}

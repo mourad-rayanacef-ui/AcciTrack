@@ -1,0 +1,49 @@
+{
+  "name": "cond_eq_hidden_dropped",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "flag",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "key": "secret",
+            "type": "text",
+            "required": true,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "flag",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "flag": false,
+    "secret": "should_be_dropped"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {},
+  "expectedPrunedAnswers": {
+    "flag": false
+  }
+}

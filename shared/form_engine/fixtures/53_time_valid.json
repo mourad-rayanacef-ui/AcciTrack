@@ -1,0 +1,31 @@
+{
+  "name": "time_valid",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "t",
+            "type": "time",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "t": "14:32"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {}
+}

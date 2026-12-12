@@ -1,0 +1,49 @@
+{
+  "name": "cond_ne_operator",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "kind",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "extra",
+            "type": "text",
+            "required": true,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "kind",
+                  "op": "ne",
+                  "value": "car"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "kind": "car",
+    "extra": "drop_me"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {},
+  "expectedPrunedAnswers": {
+    "kind": "car"
+  }
+}

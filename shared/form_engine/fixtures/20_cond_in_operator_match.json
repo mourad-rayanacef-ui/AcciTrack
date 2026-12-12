@@ -1,0 +1,50 @@
+{
+  "name": "cond_in_operator_match",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "kind",
+            "type": "text",
+            "required": true
+          },
+          {
+            "key": "weight",
+            "type": "integer",
+            "required": true,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "kind",
+                  "op": "in",
+                  "value": [
+                    "truck",
+                    "bus"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "kind": "truck"
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "weight": "required"
+  }
+}

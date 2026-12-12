@@ -1,0 +1,42 @@
+{
+  "name": "multi_select_invalid_option",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "circ",
+            "type": "multiSelect",
+            "options": [
+              {
+                "value": "1"
+              },
+              {
+                "value": "2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "circ": [
+      "99"
+    ]
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "circ": "invalid_option"
+  }
+}

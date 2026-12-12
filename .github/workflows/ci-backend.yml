@@ -1,0 +1,27 @@
+name: ci-backend
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: backend/firebase/functions/package-lock.json
+      - run: npm ci
+        working-directory: backend/firebase/functions
+      - run: npm run lint
+        working-directory: backend/firebase/functions
+      - run: npx tsc --noEmit
+        working-directory: backend/firebase/functions
+      - run: npx vitest run test/unit/form_schema_parity.test.ts
+        working-directory: backend/firebase/functions
+      - run: npm test -- --coverage
+        working-directory: backend/firebase/functions
+      - run: npm i -g firebase-tools
+      - run: >
+          firebase emulators:exec --only firestore,storage,database,functions --project demo-accitrack
+          "npm --prefix functions run test:rules && npm --prefix functions run test:integration"
+        working-directory: backend/firebase

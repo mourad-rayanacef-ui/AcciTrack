@@ -1,0 +1,71 @@
+{
+  "channels": {
+    "claim_sent": "claims",
+    "status_changed": "claims",
+    "evidence_added": "claims",
+    "info_requested": "claims",
+    "visit_scheduled": "claims",
+    "visit_reminder": "reminders",
+    "chat_message": "chat",
+    "tow_offer": "tow",
+    "tow_status": "tow",
+    "subscription_expiring": "reminders",
+    "policy_expiry": "reminders"
+  },
+  "statuses": {
+    "submitted": "Submitted",
+    "awaiting_review": "Awaiting review",
+    "under_review": "Under review",
+    "requires_info": "Information requested",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "closed": "Closed",
+    "withdrawn": "Withdrawn"
+  },
+  "templates": {
+    "claim_sent": {
+      "title": "Claim sent",
+      "body": "Claim {claimNumber} has been received and is being checked."
+    },
+    "status_changed": {
+      "title": "Claim update · {claimNumber}",
+      "body": "Your claim status changed to: {statusLabel}."
+    },
+    "evidence_added": {
+      "title": "New documents added",
+      "body": "{count} document(s) added to claim {claimNumber}."
+    },
+    "info_requested": {
+      "title": "Information requested",
+      "body": "{claimNumber} · Your adjuster requested additional details."
+    },
+    "visit_scheduled": {
+      "title": "Office visit scheduled",
+      "body": "Claim {claimNumber} approved. Check your agency appointment."
+    },
+    "subscription_expiring": {
+      "title": "Subscription reminder",
+      "body": "{planName} · {message}"
+    },
+    "subscription_expiring_7d": {
+      "title": "Plan ends in 7 days",
+      "body": "{planName} · Ask your insurer or fleet manager to renew."
+    },
+    "subscription_expiring_1d": {
+      "title": "Plan ends tomorrow",
+      "body": "{planName} expires in 1 day. Contact your insurer to renew."
+    },
+    "subscription_expired": {
+      "title": "Subscription expired",
+      "body": "{planName} has expired. Existing claims remain accessible."
+    },
+    "policy_expiry_30d": {
+      "title": "Policy expires in 30 days",
+      "body": "Vehicle {plate} policy expires in 30 days. Remember to renew."
+    },
+    "policy_expiry_7d": {
+      "title": "Policy expires in 7 days",
+      "body": "Vehicle {plate} policy expires in 7 days. Renew soon."
+    }
+  }
+}

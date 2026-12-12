@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "towTrackingAccess": {
+      ".read": false,
+      ".write": false
+    },
+    "towTracking": {
+      "$requestId": {
+        ".read": "auth != null && root.child('towTrackingAccess').child($requestId).child(auth.uid).child('role').val() != null",
+        ".write": "auth != null && root.child('towTrackingAccess').child($requestId).child(auth.uid).child('role').val() === 'writer'",
+        ".validate": "newData.hasChildren(['lat','lng','ts'])",
+        "lat": {
+          ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+        },
+        "lng": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "ts": {
+          ".validate": "newData.isNumber()"
+        },
+        "heading": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 360"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

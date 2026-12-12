@@ -1,0 +1,71 @@
+{
+  "channels": {
+    "claim_sent": "claims",
+    "status_changed": "claims",
+    "evidence_added": "claims",
+    "info_requested": "claims",
+    "visit_scheduled": "claims",
+    "visit_reminder": "reminders",
+    "chat_message": "chat",
+    "tow_offer": "tow",
+    "tow_status": "tow",
+    "subscription_expiring": "reminders",
+    "policy_expiry": "reminders"
+  },
+  "statuses": {
+    "submitted": "مُرسل",
+    "awaiting_review": "جديد",
+    "under_review": "قيد المراجعة",
+    "requires_info": "معلومات مطلوبة",
+    "approved": "تمت الموافقة",
+    "rejected": "مرفوض",
+    "closed": "مغلق",
+    "withdrawn": "مسحوب"
+  },
+  "templates": {
+    "claim_sent": {
+      "title": "تم إرسال التصريح",
+      "body": "تم استلام ملفك {claimNumber} وجارٍ التحقق منه."
+    },
+    "status_changed": {
+      "title": "تحديث الملف · {claimNumber}",
+      "body": "تغيرت حالة ملفك إلى: {statusLabel}."
+    },
+    "evidence_added": {
+      "title": "تمت إضافة وثائق جديدة",
+      "body": "تمت إضافة {count} وثيقة إلى الملف {claimNumber}."
+    },
+    "info_requested": {
+      "title": "معلومات إضافية مطلوبة",
+      "body": "{claimNumber} · يطلب المكلف بالملف تفاصيل إضافية."
+    },
+    "visit_scheduled": {
+      "title": "تم تحديد موعد زيارة الوكالة",
+      "body": "تمت الموافقة على الملف {claimNumber}. راجع تفاصيل الموعد."
+    },
+    "subscription_expiring": {
+      "title": "تذكير بالاشتراك",
+      "body": "{planName} · {message}"
+    },
+    "subscription_expiring_7d": {
+      "title": "ينتهي الاشتراك خلال 7 أيام",
+      "body": "{planName} · تواصل مع شركة التأمين لتجديد اشتراكك."
+    },
+    "subscription_expiring_1d": {
+      "title": "ينتهي الاشتراك غداً",
+      "body": "ينتهي {planName} خلال يوم واحد. تواصل مع شركة التأمين."
+    },
+    "subscription_expired": {
+      "title": "انتهى الاشتراك",
+      "body": "انتهت صلاحية {planName}. يمكنك متابعة ملفاتك الحالية."
+    },
+    "policy_expiry_30d": {
+      "title": "تنتهي وثيقة التأمين خلال 30 يوماً",
+      "body": "وثيقة تأمين المركبة {plate} تنتهي خلال 30 يوماً."
+    },
+    "policy_expiry_7d": {
+      "title": "تنتهي وثيقة التأمين خلال 7 أيام",
+      "body": "وثيقة تأمين المركبة {plate} تنتهي خلال 7 أيام."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "staging",
+  "FIREBASE_PROJECT_ID": "accitrack-staging",
+  "FUNCTIONS_REGION": "africa-south1",
+  "TILE_URL_TEMPLATE": ""
+}

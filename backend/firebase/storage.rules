@@ -1,0 +1,22 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() { return request.auth != null; }
+
+    // Drivers upload evidence here first. Everything else is written by Cloud Functions.
+    match /staging/{uid}/{file} {
+      allow read:   if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.size < 2 * 1024 * 1024
+                    && request.resource.contentType == 'image/webp'
+                    && file.matches('^[0-9a-f-]{36}(_thumb)?\\.webp$');
+      allow update, delete: if false;
+    }
+
+    // Claim evidence and chat images: no direct client access (signed URLs from getEvidenceUrls).
+    match /claims/{allPaths=**} { allow read, write: if false; }
+
+    match /{allPaths=**}        { allow read, write: if false; }
+  }
+}

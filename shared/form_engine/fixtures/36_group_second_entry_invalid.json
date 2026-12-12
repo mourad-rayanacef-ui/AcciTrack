@@ -1,0 +1,52 @@
+{
+  "name": "group_second_entry_invalid",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "witnesses",
+            "type": "group",
+            "min": 1,
+            "max": 3,
+            "items": [
+              {
+                "key": "name",
+                "type": "text",
+                "required": true,
+                "validation": {
+                  "minLength": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {},
+  "groups": {
+    "witnesses": [
+      {
+        "name": "Ali"
+      },
+      {
+        "name": "A"
+      }
+    ]
+  },
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "witnesses": "group_incomplete",
+    "witnesses.1.name": "min_length"
+  }
+}

@@ -1,0 +1,1858 @@
+{
+  "name": "full_v1_hit_and_run_valid_and_drops_other_vehicle",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "claim_default",
+    "version": 1,
+    "status": "published",
+    "acceptedUntil": null,
+    "routing": {
+      "insurerFrom": "vehicle"
+    },
+    "meta": {
+      "source": "Paper joint accident report (constat amiable) and its declaration page (Ord. 95/07)",
+      "note": "Arabic labels come from the paper form and need native review. Missing labels fall back fr -> en -> ar."
+    },
+    "sections": [
+      {
+        "key": "vehicle",
+        "step": 1,
+        "title": {
+          "en": "Your vehicle",
+          "fr": "Votre véhicule"
+        },
+        "items": [
+          {
+            "key": "vehicle",
+            "type": "vehicleRef",
+            "label": {
+              "en": "Vehicle involved",
+              "fr": "Véhicule concerné",
+              "ar": "السيارة"
+            },
+            "required": true,
+            "defaultFrom": "vehicle.primary"
+          },
+          {
+            "key": "party_side",
+            "type": "singleSelect",
+            "label": {
+              "en": "On the paper claim form you were vehicle",
+              "fr": "Sur le constat, vous étiez le véhicule"
+            },
+            "required": true,
+            "defaultValue": "A",
+            "options": [
+              {
+                "value": "A",
+                "label": {
+                  "en": "A",
+                  "fr": "A",
+                  "ar": "أ"
+                }
+              },
+              {
+                "value": "B",
+                "label": {
+                  "en": "B",
+                  "fr": "B",
+                  "ar": "ب"
+                }
+              }
+            ]
+          },
+          {
+            "type": "photoSlot",
+            "key": "plate_closeup",
+            "label": {
+              "en": "Plate close-up",
+              "fr": "Plaque d'immatriculation, gros plan"
+            },
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "source": "camera_only",
+            "overlay": "plate",
+            "evidenceType": "plate",
+            "showInEvidenceStep": true,
+            "quality": {
+              "minWidth": 1280,
+              "checkBlur": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "accident",
+        "step": 2,
+        "title": {
+          "en": "The accident",
+          "fr": "L'accident",
+          "ar": "الحادث"
+        },
+        "items": [
+          {
+            "key": "accident_at",
+            "type": "datetime",
+            "label": {
+              "en": "Date and time of the accident",
+              "fr": "Date et heure de l'accident",
+              "ar": "تاريخ وساعة الحادث"
+            },
+            "required": true,
+            "semantic": "accident.occurredAt",
+            "validation": {
+              "notAfter": "now"
+            },
+            "defaultFrom": "scene.capturedAt"
+          },
+          {
+            "key": "accident_location",
+            "type": "location",
+            "label": {
+              "en": "Place of the accident",
+              "fr": "Lieu de l'accident",
+              "ar": "المكان بالضبط"
+            },
+            "required": true,
+            "semantic": "accident.location",
+            "defaultFrom": "scene.location"
+          },
+          {
+            "key": "exact_place",
+            "type": "text",
+            "label": {
+              "en": "Exact place (street, landmark)",
+              "fr": "Lieu précis (rue, repère)",
+              "ar": "المكان بالضبط"
+            },
+            "validation": {
+              "maxLength": 200
+            }
+          },
+          {
+            "key": "other_damage",
+            "type": "boolean",
+            "label": {
+              "en": "Damage to anything other than vehicles A and B (wall, sign, fence)?",
+              "fr": "Dégâts matériels autres qu'aux véhicules A et B",
+              "ar": "الخسائر المادية اللاحقة بغير السيارتين أ و ب"
+            },
+            "required": true,
+            "defaultValue": false
+          },
+          {
+            "key": "other_damage_details",
+            "type": "textarea",
+            "label": {
+              "en": "Nature and extent of that damage",
+              "fr": "Nature et importance",
+              "ar": "الطبيعة والأهمية"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "other_damage",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 500
+            }
+          },
+          {
+            "key": "other_damage_owner",
+            "type": "text",
+            "label": {
+              "en": "Name and address of the owner",
+              "fr": "Nom et adresse du propriétaire",
+              "ar": "إسم وعنوان مالكها"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "other_damage",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "validation": {
+              "maxLength": 200
+            }
+          },
+          {
+            "type": "group",
+            "key": "witnesses",
+            "label": {
+              "en": "Witnesses",
+              "fr": "Témoins",
+              "ar": "الشهود"
+            },
+            "min": 0,
+            "max": 3,
+            "items": [
+              {
+                "key": "name",
+                "type": "text",
+                "label": {
+                  "en": "Name",
+                  "fr": "Nom",
+                  "ar": "الاسم"
+                },
+                "required": true,
+                "validation": {
+                  "maxLength": 80
+                }
+              },
+              {
+                "key": "address",
+                "type": "text",
+                "label": {
+                  "en": "Address",
+                  "fr": "Adresse",
+                  "ar": "العنوان"
+                },
+                "validation": {
+                  "maxLength": 200
+                }
+              },
+              {
+                "key": "role",
+                "type": "singleSelect",
+                "label": {
+                  "en": "Was a passenger of",
+                  "fr": "Passager du véhicule"
+                },
+                "options": [
+                  {
+                    "value": "passenger_a",
+                    "label": {
+                      "en": "Vehicle A",
+                      "fr": "Véhicule A"
+                    }
+                  },
+                  {
+                    "value": "passenger_b",
+                    "label": {
+                      "en": "Vehicle B",
+                      "fr": "Véhicule B"
+                    }
+                  },
+                  {
+                    "value": "other",
+                    "label": {
+                      "en": "Not a passenger",
+                      "fr": "Pas un passager"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "insured_driver",
+        "step": 3,
+        "title": {
+          "en": "Insured and driver",
+          "fr": "Assuré et conducteur",
+          "ar": "المؤمن له والسائق"
+        },
+        "items": [
+          {
+            "key": "insured_name",
+            "type": "text",
+            "label": {
+              "en": "Insured: name and first name",
+              "fr": "Assuré : nom et prénom",
+              "ar": "المؤمن له: اللقب والاسم"
+            },
+            "required": true,
+            "defaultFrom": "user.displayName",
+            "validation": {
+              "maxLength": 100
+            }
+          },
+          {
+            "key": "insured_address",
+            "type": "text",
+            "label": {
+              "en": "Insured: address",
+              "fr": "Assuré : adresse",
+              "ar": "العنوان"
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 200
+            }
+          },
+          {
+            "key": "insured_phone",
+            "type": "phone",
+            "label": {
+              "en": "Insured: phone",
+              "fr": "Assuré : téléphone",
+              "ar": "رقم الهاتف"
+            },
+            "required": true,
+            "defaultFrom": "user.phone",
+            "semantic": "claimant.phone"
+          },
+          {
+            "key": "insured_profession",
+            "type": "text",
+            "label": {
+              "en": "Profession",
+              "fr": "Profession",
+              "ar": "مهنة"
+            },
+            "validation": {
+              "maxLength": 80
+            }
+          },
+          {
+            "key": "insurer_name",
+            "type": "text",
+            "label": {
+              "en": "Insurance company",
+              "fr": "Société d'assurances",
+              "ar": "شركة التأمين"
+            },
+            "required": true,
+            "defaultFrom": "vehicle.insurerName",
+            "readOnly": true
+          },
+          {
+            "key": "policy_number",
+            "type": "text",
+            "label": {
+              "en": "Policy number",
+              "fr": "N° de police",
+              "ar": "رقم وثيقة التأمين"
+            },
+            "required": true,
+            "defaultFrom": "vehicle.policyNumber"
+          },
+          {
+            "key": "certificate_valid_from",
+            "type": "date",
+            "label": {
+              "en": "Certificate valid from",
+              "fr": "Attestation valable du",
+              "ar": "شهادة صالحة من"
+            },
+            "required": true
+          },
+          {
+            "key": "certificate_valid_to",
+            "type": "date",
+            "label": {
+              "en": "Certificate valid to",
+              "fr": "Attestation valable au",
+              "ar": "إلى"
+            },
+            "required": true,
+            "defaultFrom": "vehicle.policyExpiry"
+          },
+          {
+            "key": "agency",
+            "type": "text",
+            "label": {
+              "en": "Agency",
+              "fr": "Agence",
+              "ar": "الوكالة"
+            },
+            "validation": {
+              "maxLength": 100
+            }
+          },
+          {
+            "key": "driver_is_insured",
+            "type": "boolean",
+            "label": {
+              "en": "I was driving (the driver is the insured)",
+              "fr": "Le conducteur est l'assuré"
+            },
+            "required": true,
+            "defaultValue": true
+          },
+          {
+            "key": "driver_name",
+            "type": "text",
+            "label": {
+              "en": "Driver: name and first name",
+              "fr": "Conducteur : nom et prénom",
+              "ar": "السائق: اللقب والاسم"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "driver_is_insured",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 100
+            }
+          },
+          {
+            "key": "driver_address",
+            "type": "text",
+            "label": {
+              "en": "Driver: address",
+              "fr": "Conducteur : adresse",
+              "ar": "العنوان"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "driver_is_insured",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 200
+            }
+          },
+          {
+            "key": "licence_number",
+            "type": "text",
+            "label": {
+              "en": "Driving licence number",
+              "fr": "Permis de conduire N°",
+              "ar": "رقم رخصة السياقة"
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 30
+            }
+          },
+          {
+            "key": "licence_issued_on",
+            "type": "date",
+            "label": {
+              "en": "Issued on",
+              "fr": "Délivré le",
+              "ar": "المسلمة في"
+            },
+            "required": true,
+            "validation": {
+              "notAfter": "now"
+            }
+          },
+          {
+            "key": "licence_issued_wilaya",
+            "type": "singleSelect",
+            "label": {
+              "en": "Issued in wilaya",
+              "fr": "Par la wilaya de",
+              "ar": "من طرف ولاية"
+            },
+            "optionsFrom": "wilayas",
+            "required": true
+          },
+          {
+            "key": "licence_category",
+            "type": "singleSelect",
+            "label": {
+              "en": "Licence category",
+              "fr": "Catégorie",
+              "ar": "من صنف"
+            },
+            "required": true,
+            "options": [
+              {
+                "value": "A1",
+                "label": {
+                  "en": "A1",
+                  "fr": "A1"
+                }
+              },
+              {
+                "value": "A",
+                "label": {
+                  "en": "A",
+                  "fr": "A"
+                }
+              },
+              {
+                "value": "B",
+                "label": {
+                  "en": "B",
+                  "fr": "B"
+                }
+              },
+              {
+                "value": "C",
+                "label": {
+                  "en": "C",
+                  "fr": "C"
+                }
+              },
+              {
+                "value": "D",
+                "label": {
+                  "en": "D",
+                  "fr": "D"
+                }
+              },
+              {
+                "value": "E",
+                "label": {
+                  "en": "E",
+                  "fr": "E"
+                }
+              },
+              {
+                "value": "F",
+                "label": {
+                  "en": "F",
+                  "fr": "F"
+                }
+              }
+            ]
+          },
+          {
+            "key": "driver_birth_date",
+            "type": "date",
+            "label": {
+              "en": "Date of birth",
+              "fr": "Date de naissance",
+              "ar": "تاريخ الإزدياد"
+            },
+            "required": true,
+            "validation": {
+              "notAfter": "now"
+            }
+          },
+          {
+            "key": "driver_habitual",
+            "type": "boolean",
+            "label": {
+              "en": "Is the driver the usual driver of the vehicle?",
+              "fr": "Est-il le conducteur habituel du véhicule ?",
+              "ar": "هل هو السائق الإعتيادي؟"
+            },
+            "required": true
+          },
+          {
+            "key": "driver_lives_with_insured",
+            "type": "boolean",
+            "label": {
+              "en": "Does the driver usually live with the insured?",
+              "fr": "Réside-t-il habituellement chez l'assuré ?",
+              "ar": "هل يسكن اعتياديا عند المؤمن له؟"
+            },
+            "required": true
+          }
+        ]
+      },
+      {
+        "key": "other_vehicle",
+        "step": 4,
+        "title": {
+          "en": "The other vehicle",
+          "fr": "L'autre véhicule",
+          "ar": "السيارة الأخرى"
+        },
+        "items": [
+          {
+            "key": "no_other_vehicle",
+            "type": "boolean",
+            "label": {
+              "en": "No other vehicle identified (for example, the other driver left)",
+              "fr": "Aucun autre véhicule identifié (délit de fuite)"
+            },
+            "required": true,
+            "defaultValue": false
+          },
+          {
+            "key": "other_make_type",
+            "type": "text",
+            "label": {
+              "en": "Make and type",
+              "fr": "Marque, type",
+              "ar": "الصنف، الطراز"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 80
+            }
+          },
+          {
+            "key": "other_plate",
+            "type": "plate",
+            "label": {
+              "en": "Plate number",
+              "fr": "N° d'immatriculation",
+              "ar": "رقم التسجيل"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "required": true,
+            "semantic": "adverse.plate"
+          },
+          {
+            "key": "other_insurer_name",
+            "type": "text",
+            "label": {
+              "en": "Insurance company",
+              "fr": "Société d'assurances",
+              "ar": "شركة التأمين"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 100
+            }
+          },
+          {
+            "key": "other_policy_number",
+            "type": "text",
+            "label": {
+              "en": "Policy number",
+              "fr": "N° de police",
+              "ar": "رقم وثيقة التأمين"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "validation": {
+              "maxLength": 40
+            }
+          },
+          {
+            "key": "other_agency",
+            "type": "text",
+            "label": {
+              "en": "Agency",
+              "fr": "Agence",
+              "ar": "الوكالة"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "validation": {
+              "maxLength": 100
+            }
+          },
+          {
+            "key": "other_certificate_valid_from",
+            "type": "date",
+            "label": {
+              "en": "Certificate valid from",
+              "fr": "Attestation valable du",
+              "ar": "شهادة صالحة من"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "key": "other_certificate_valid_to",
+            "type": "date",
+            "label": {
+              "en": "Certificate valid to",
+              "fr": "Attestation valable au",
+              "ar": "إلى"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          },
+          {
+            "key": "other_driver_name",
+            "type": "text",
+            "label": {
+              "en": "Driver: name and first name",
+              "fr": "Conducteur : nom et prénom",
+              "ar": "السائق: اللقب والاسم"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 100
+            }
+          },
+          {
+            "key": "other_driver_address",
+            "type": "text",
+            "label": {
+              "en": "Driver: address",
+              "fr": "Conducteur : adresse",
+              "ar": "العنوان"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "validation": {
+              "maxLength": 200
+            }
+          },
+          {
+            "key": "other_licence_number",
+            "type": "text",
+            "label": {
+              "en": "Driving licence number",
+              "fr": "Permis de conduire N°",
+              "ar": "رقم رخصة السياقة"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "validation": {
+              "maxLength": 30
+            }
+          },
+          {
+            "key": "other_licence_category",
+            "type": "singleSelect",
+            "label": {
+              "en": "Licence category",
+              "fr": "Catégorie",
+              "ar": "من صنف"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            },
+            "options": [
+              {
+                "value": "A1",
+                "label": {
+                  "en": "A1",
+                  "fr": "A1"
+                }
+              },
+              {
+                "value": "A",
+                "label": {
+                  "en": "A",
+                  "fr": "A"
+                }
+              },
+              {
+                "value": "B",
+                "label": {
+                  "en": "B",
+                  "fr": "B"
+                }
+              },
+              {
+                "value": "C",
+                "label": {
+                  "en": "C",
+                  "fr": "C"
+                }
+              },
+              {
+                "value": "D",
+                "label": {
+                  "en": "D",
+                  "fr": "D"
+                }
+              },
+              {
+                "value": "E",
+                "label": {
+                  "en": "E",
+                  "fr": "E"
+                }
+              },
+              {
+                "value": "F",
+                "label": {
+                  "en": "F",
+                  "fr": "F"
+                }
+              }
+            ]
+          },
+          {
+            "type": "documentSlot",
+            "key": "other_driver_papers",
+            "label": {
+              "en": "The other driver's papers",
+              "fr": "Papiers de l'autre conducteur"
+            },
+            "required": false,
+            "min": 0,
+            "max": 4,
+            "source": "camera_only",
+            "overlay": "document",
+            "evidenceType": "other_party",
+            "showInEvidenceStep": true,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "no_other_vehicle",
+                  "op": "eq",
+                  "value": false
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "circumstances",
+        "step": 5,
+        "title": {
+          "en": "What was your vehicle doing?",
+          "fr": "Que faisait votre véhicule ?"
+        },
+        "items": [
+          {
+            "type": "infoText",
+            "key": "circumstances_hint",
+            "text": {
+              "en": "Tick every box that applies to you. This states facts and is not an admission of responsibility.",
+              "fr": "Cochez chaque case utile pour vous. Ceci ne constitue pas une reconnaissance de responsabilité."
+            }
+          },
+          {
+            "key": "circumstances",
+            "type": "multiSelect",
+            "label": {
+              "en": "Circumstances",
+              "fr": "Circonstances",
+              "ar": "ظروف الحادث"
+            },
+            "options": [
+              {
+                "value": "1",
+                "label": {
+                  "en": "Hit the rear, same direction and lane",
+                  "fr": "Heurtait à l'arrière, en roulant dans le même sens et sur la même file"
+                }
+              },
+              {
+                "value": "2",
+                "label": {
+                  "en": "Driving in the same direction, different lane",
+                  "fr": "Roulait dans le même sens et sur une file différente"
+                }
+              },
+              {
+                "value": "3",
+                "label": {
+                  "en": "Driving in the opposite direction",
+                  "fr": "Roulait en sens inverse"
+                }
+              },
+              {
+                "value": "4",
+                "label": {
+                  "en": "Coming from a different road",
+                  "fr": "Provenait d'une chaussée différente"
+                }
+              },
+              {
+                "value": "5",
+                "label": {
+                  "en": "Coming from the right, at a junction",
+                  "fr": "Venait de droite (dans un carrefour)"
+                }
+              },
+              {
+                "value": "6",
+                "label": {
+                  "en": "Entering a roundabout",
+                  "fr": "S'engageait sur une place à sens giratoire"
+                }
+              },
+              {
+                "value": "7",
+                "label": {
+                  "en": "Driving on a roundabout",
+                  "fr": "Roulait sur une place à sens giratoire"
+                }
+              },
+              {
+                "value": "8",
+                "label": {
+                  "en": "Parked",
+                  "fr": "En stationnement"
+                }
+              },
+              {
+                "value": "9",
+                "label": {
+                  "en": "Leaving a parking space",
+                  "fr": "Quittait un stationnement"
+                }
+              },
+              {
+                "value": "10",
+                "label": {
+                  "en": "Entering a parking space",
+                  "fr": "Prenait un stationnement"
+                }
+              },
+              {
+                "value": "11",
+                "label": {
+                  "en": "Reversing",
+                  "fr": "Reculait"
+                }
+              },
+              {
+                "value": "12",
+                "label": {
+                  "en": "Overtaking",
+                  "fr": "Doublait"
+                }
+              },
+              {
+                "value": "13",
+                "label": {
+                  "en": "Irregular overtaking",
+                  "fr": "Dépassement irrégulier"
+                }
+              },
+              {
+                "value": "14",
+                "label": {
+                  "en": "Changing lane",
+                  "fr": "Changeait de file"
+                }
+              },
+              {
+                "value": "15",
+                "label": {
+                  "en": "Turning right",
+                  "fr": "Virait à droite"
+                }
+              },
+              {
+                "value": "16",
+                "label": {
+                  "en": "Turning left",
+                  "fr": "Virait à gauche"
+                }
+              },
+              {
+                "value": "17",
+                "label": {
+                  "en": "Entering a car park, private place or dirt track",
+                  "fr": "S'engageait dans un parking, un lieu privé, un chemin de terre"
+                }
+              },
+              {
+                "value": "18",
+                "label": {
+                  "en": "Leaving a car park, private place or dirt track",
+                  "fr": "Sortait d'un parking, d'un lieu privé, d'un chemin de terre"
+                }
+              },
+              {
+                "value": "19",
+                "label": {
+                  "en": "Using the part of the road reserved for the opposite direction",
+                  "fr": "Empiétait sur la partie de la chaussée réservée à la circulation en sens inverse"
+                }
+              },
+              {
+                "value": "20",
+                "label": {
+                  "en": "Driving the wrong way in a one-way street",
+                  "fr": "Roulait en sens interdit"
+                }
+              },
+              {
+                "value": "21",
+                "label": {
+                  "en": "Not respecting a priority sign",
+                  "fr": "Inobservation d'un signe de priorité"
+                }
+              },
+              {
+                "value": "22",
+                "label": {
+                  "en": "Making a U-turn",
+                  "fr": "Faisait un demi-tour"
+                }
+              },
+              {
+                "value": "23",
+                "label": {
+                  "en": "Opening a door",
+                  "fr": "Ouvrait une portière"
+                }
+              }
+            ],
+            "showCount": true
+          }
+        ]
+      },
+      {
+        "key": "sketch_impact",
+        "step": 6,
+        "title": {
+          "en": "Sketch and impact",
+          "fr": "Croquis et choc"
+        },
+        "items": [
+          {
+            "key": "vehicle_kind",
+            "type": "singleSelect",
+            "label": {
+              "en": "Vehicle type",
+              "fr": "Type de véhicule"
+            },
+            "required": true,
+            "defaultValue": "car",
+            "options": [
+              {
+                "value": "moto",
+                "label": {
+                  "en": "Motorbike",
+                  "fr": "Moto"
+                }
+              },
+              {
+                "value": "car",
+                "label": {
+                  "en": "Car",
+                  "fr": "Voiture"
+                }
+              },
+              {
+                "value": "truck",
+                "label": {
+                  "en": "Truck",
+                  "fr": "Camion"
+                }
+              }
+            ]
+          },
+          {
+            "key": "impact_point",
+            "type": "impactPoint",
+            "label": {
+              "en": "Point of first impact",
+              "fr": "Point de choc initial",
+              "ar": "نقطة الاصطدام الأولية"
+            }
+          },
+          {
+            "key": "apparent_damage",
+            "type": "textarea",
+            "label": {
+              "en": "Visible damage",
+              "fr": "Dégâts apparents",
+              "ar": "الخسائر الواضحة"
+            },
+            "validation": {
+              "maxLength": 500
+            }
+          },
+          {
+            "key": "sketch",
+            "type": "sketch",
+            "label": {
+              "en": "Sketch of the accident",
+              "fr": "Croquis de l'accident",
+              "ar": "مخطط الحادث"
+            }
+          },
+          {
+            "key": "observations",
+            "type": "textarea",
+            "label": {
+              "en": "Observations",
+              "fr": "Observations",
+              "ar": "ملاحظات"
+            },
+            "validation": {
+              "maxLength": 500
+            }
+          }
+        ]
+      },
+      {
+        "key": "police_injuries",
+        "step": 7,
+        "title": {
+          "en": "Police and injuries",
+          "fr": "Police et blessés"
+        },
+        "items": [
+          {
+            "key": "gendarmerie_report",
+            "type": "boolean",
+            "label": {
+              "en": "Was a gendarmerie report made?",
+              "fr": "Un procès-verbal de gendarmerie a-t-il été établi ?",
+              "ar": "محضر من طرف الدرك الوطني"
+            },
+            "required": true,
+            "defaultValue": false
+          },
+          {
+            "key": "police_report",
+            "type": "boolean",
+            "label": {
+              "en": "Was a police report made?",
+              "fr": "Un rapport de police a-t-il été établi ?",
+              "ar": "تقرير من طرف الشرطة"
+            },
+            "required": true,
+            "defaultValue": false
+          },
+          {
+            "key": "police_station",
+            "type": "text",
+            "label": {
+              "en": "Brigade or police station",
+              "fr": "Brigade ou commissariat de",
+              "ar": "فرع أو محافظة الشرطة المختصة"
+            },
+            "visibleIf": {
+              "any": [
+                {
+                  "field": "gendarmerie_report",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "police_report",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 120
+            }
+          },
+          {
+            "key": "injuries",
+            "type": "boolean",
+            "label": {
+              "en": "Was anyone injured?",
+              "fr": "Y a-t-il des blessés ?",
+              "ar": "الجريح"
+            },
+            "required": true,
+            "defaultValue": false,
+            "semantic": "accident.injuries"
+          },
+          {
+            "type": "group",
+            "key": "injured",
+            "label": {
+              "en": "Injured people",
+              "fr": "Blessé(s)",
+              "ar": "الجريح"
+            },
+            "min": 1,
+            "max": 5,
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "injuries",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "items": [
+              {
+                "key": "name",
+                "type": "text",
+                "label": {
+                  "en": "Name and first name",
+                  "fr": "Nom et prénom",
+                  "ar": "اللقب والإسم"
+                },
+                "required": true,
+                "validation": {
+                  "maxLength": 100
+                }
+              },
+              {
+                "key": "age",
+                "type": "integer",
+                "label": {
+                  "en": "Age",
+                  "fr": "Âge",
+                  "ar": "السن"
+                },
+                "validation": {
+                  "min": 0,
+                  "max": 120
+                }
+              },
+              {
+                "key": "address",
+                "type": "text",
+                "label": {
+                  "en": "Address",
+                  "fr": "Adresse",
+                  "ar": "العنوان"
+                },
+                "validation": {
+                  "maxLength": 200
+                }
+              },
+              {
+                "key": "profession",
+                "type": "text",
+                "label": {
+                  "en": "Profession",
+                  "fr": "Profession",
+                  "ar": "المهنة"
+                },
+                "validation": {
+                  "maxLength": 80
+                }
+              },
+              {
+                "key": "social_security",
+                "type": "text",
+                "label": {
+                  "en": "Social security fund and number",
+                  "fr": "Caisse de sécurité sociale et immatriculation",
+                  "ar": "صندوق الضمان الاجتماعي ورقم الإنخراط"
+                },
+                "validation": {
+                  "maxLength": 60
+                }
+              },
+              {
+                "key": "injury_nature",
+                "type": "textarea",
+                "label": {
+                  "en": "Nature and seriousness of injuries",
+                  "fr": "Nature et gravité des blessures",
+                  "ar": "طبيعة وخطورة الجروح"
+                },
+                "required": true,
+                "validation": {
+                  "maxLength": 300
+                }
+              },
+              {
+                "key": "situation",
+                "type": "singleSelect",
+                "label": {
+                  "en": "Situation at the time",
+                  "fr": "Situation au moment de l'accident",
+                  "ar": "الوضعية وقت الحادثة"
+                },
+                "required": true,
+                "options": [
+                  {
+                    "value": "pedestrian",
+                    "label": {
+                      "en": "Pedestrian",
+                      "fr": "Piéton"
+                    }
+                  },
+                  {
+                    "value": "passenger_a",
+                    "label": {
+                      "en": "Passenger A",
+                      "fr": "Passager A"
+                    }
+                  },
+                  {
+                    "value": "passenger_b",
+                    "label": {
+                      "en": "Passenger B",
+                      "fr": "Passager B"
+                    }
+                  },
+                  {
+                    "value": "driver",
+                    "label": {
+                      "en": "Driver",
+                      "fr": "Conducteur"
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "first_care_place",
+                "type": "text",
+                "label": {
+                  "en": "First care or hospital",
+                  "fr": "1ers soins, hospitalisation à",
+                  "ar": "العلاج الأول أو الإقامة بالمستشفى"
+                },
+                "validation": {
+                  "maxLength": 150
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "inspection",
+        "step": 8,
+        "title": {
+          "en": "Vehicle and inspection",
+          "fr": "Véhicule et expertise"
+        },
+        "items": [
+          {
+            "key": "garage_place",
+            "type": "text",
+            "label": {
+              "en": "Where is the vehicle usually kept?",
+              "fr": "Lieu habituel du garage",
+              "ar": "مكان الإيواء المعتاد"
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 150
+            }
+          },
+          {
+            "key": "trip_reason",
+            "type": "text",
+            "label": {
+              "en": "Reason for the trip",
+              "fr": "Motif du départ"
+            },
+            "validation": {
+              "maxLength": 150
+            }
+          },
+          {
+            "key": "inspection_place",
+            "type": "text",
+            "label": {
+              "en": "Where can the damage be inspected?",
+              "fr": "Expertise des dégâts : où le véhicule sera visible",
+              "ar": "معاينة الخسائر: أين يمكن معاينة السيارة"
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 150
+            }
+          },
+          {
+            "key": "inspection_at",
+            "type": "datetime",
+            "label": {
+              "en": "When?",
+              "fr": "Quand ?",
+              "ar": "متى"
+            },
+            "required": true,
+            "validation": {
+              "notBefore": "now-1h"
+            }
+          },
+          {
+            "key": "inspection_phone",
+            "type": "phone",
+            "label": {
+              "en": "Phone to call",
+              "fr": "Téléphone",
+              "ar": "عند الحاجة اهتفوا إلى"
+            },
+            "required": true,
+            "defaultFrom": "user.phone"
+          },
+          {
+            "key": "vehicle_stolen",
+            "type": "boolean",
+            "label": {
+              "en": "The vehicle was stolen",
+              "fr": "Le véhicule a été volé"
+            },
+            "defaultValue": false
+          },
+          {
+            "key": "stolen_serial",
+            "type": "text",
+            "label": {
+              "en": "Serial number in the type series",
+              "fr": "Numéro dans la série du type"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "vehicle_stolen",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 40
+            }
+          },
+          {
+            "key": "vehicle_pledged",
+            "type": "boolean",
+            "label": {
+              "en": "The vehicle is pledged (credit)",
+              "fr": "Le véhicule est gagé"
+            },
+            "defaultValue": false
+          },
+          {
+            "key": "lender_details",
+            "type": "text",
+            "label": {
+              "en": "Name and address of the lender",
+              "fr": "Nom et adresse de l'organisme de crédit"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "vehicle_pledged",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "maxLength": 200
+            }
+          },
+          {
+            "key": "heavy_vehicle",
+            "type": "boolean",
+            "label": {
+              "en": "Heavy vehicle",
+              "fr": "Poids lourd"
+            },
+            "defaultValue": false
+          },
+          {
+            "key": "total_weight_kg",
+            "type": "integer",
+            "label": {
+              "en": "Total loaded weight (kg)",
+              "fr": "Poids total en charge (kg)"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "heavy_vehicle",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "required": true,
+            "validation": {
+              "min": 1,
+              "max": 100000
+            }
+          },
+          {
+            "key": "towing_other",
+            "type": "boolean",
+            "label": {
+              "en": "Towing another vehicle (tractor or trailer)",
+              "fr": "Attelé à un autre véhicule"
+            },
+            "defaultValue": false
+          },
+          {
+            "key": "towed_plate",
+            "type": "plate",
+            "label": {
+              "en": "Plate of the other vehicle",
+              "fr": "Immatriculation de cet autre véhicule"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "towing_other",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          },
+          {
+            "key": "towed_weight_kg",
+            "type": "integer",
+            "label": {
+              "en": "Total loaded weight of that vehicle (kg)",
+              "fr": "Poids total en charge (kg)"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "towing_other",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "validation": {
+              "min": 1,
+              "max": 100000
+            }
+          },
+          {
+            "key": "towed_insurer",
+            "type": "text",
+            "label": {
+              "en": "Company insuring it",
+              "fr": "Nom de la société qui l'assure"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "towing_other",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "validation": {
+              "maxLength": 100
+            }
+          },
+          {
+            "key": "towed_policy_number",
+            "type": "text",
+            "label": {
+              "en": "Its policy number",
+              "fr": "N° de police"
+            },
+            "visibleIf": {
+              "all": [
+                {
+                  "field": "towing_other",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            "validation": {
+              "maxLength": 40
+            }
+          }
+        ]
+      },
+      {
+        "key": "evidence",
+        "step": 9,
+        "title": {
+          "en": "Photos and documents",
+          "fr": "Photos et documents"
+        },
+        "items": [
+          {
+            "type": "photoSlot",
+            "key": "scene_photos",
+            "label": {
+              "en": "Scene photos (vehicles and plates visible)",
+              "fr": "Photos de la scène (véhicules et plaques visibles)"
+            },
+            "required": true,
+            "min": 2,
+            "max": 10,
+            "source": "camera_only",
+            "overlay": "none",
+            "evidenceType": "scene",
+            "quality": {
+              "minWidth": 1280,
+              "checkBlur": true,
+              "checkBrightness": true
+            }
+          },
+          {
+            "type": "photoSlot",
+            "key": "damage_photos",
+            "label": {
+              "en": "Damage to your vehicle",
+              "fr": "Dégâts de votre véhicule"
+            },
+            "required": true,
+            "min": 2,
+            "max": 10,
+            "source": "camera_only",
+            "overlay": "none",
+            "evidenceType": "damage",
+            "quality": {
+              "minWidth": 1280,
+              "checkBlur": true
+            }
+          },
+          {
+            "type": "documentSlot",
+            "key": "constat_front",
+            "label": {
+              "en": "Paper claim form, front",
+              "fr": "Constat papier, recto"
+            },
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "source": "camera_only",
+            "overlay": "document",
+            "evidenceType": "constat",
+            "quality": {
+              "minWidth": 1600,
+              "checkBlur": true
+            }
+          },
+          {
+            "type": "documentSlot",
+            "key": "constat_back",
+            "label": {
+              "en": "Paper claim form, back (declaration)",
+              "fr": "Constat papier, verso (déclaration)"
+            },
+            "required": true,
+            "min": 1,
+            "max": 1,
+            "source": "camera_only",
+            "overlay": "document",
+            "evidenceType": "constat",
+            "quality": {
+              "minWidth": 1600,
+              "checkBlur": true
+            }
+          }
+        ]
+      },
+      {
+        "key": "notes",
+        "step": 10,
+        "title": {
+          "en": "Anything to add?",
+          "fr": "Quelque chose à ajouter ?"
+        },
+        "items": [
+          {
+            "key": "additional_notes",
+            "type": "textarea",
+            "label": {
+              "en": "Additional notes, in your own words",
+              "fr": "Remarques supplémentaires, dans vos propres mots"
+            },
+            "validation": {
+              "maxLength": 800
+            }
+          }
+        ]
+      },
+      {
+        "key": "review",
+        "step": 11,
+        "title": {
+          "en": "Review and send",
+          "fr": "Vérification et envoi"
+        },
+        "items": [
+          {
+            "key": "declaration_accepted",
+            "type": "boolean",
+            "label": {
+              "en": "I declare that the information given is true and complete.",
+              "fr": "Je déclare que les informations fournies sont exactes et complètes."
+            },
+            "required": true,
+            "systemText": "claim_declaration_text"
+          },
+          {
+            "key": "signature",
+            "type": "signature",
+            "label": {
+              "en": "Signature of the insured",
+              "fr": "Signature de l'assuré",
+              "ar": "إمضاء المؤمن له"
+            },
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "vehicle": "veh_01",
+    "party_side": "A",
+    "accident_at": "2026-06-15 13:00",
+    "accident_location": {
+      "lat": 36.7538,
+      "lng": 3.0588,
+      "address": "Algiers"
+    },
+    "other_damage": false,
+    "insured_name": "Amine Belkacem",
+    "insured_address": "12 Rue Didouche Mourad",
+    "insured_phone": "0550123456",
+    "insurer_name": "Assurances Atlas",
+    "policy_number": "POL-2026-001",
+    "certificate_valid_from": "2026-01-01",
+    "certificate_valid_to": "2026-12-31",
+    "driver_is_insured": true,
+    "licence_number": "1620345678",
+    "licence_issued_on": "2020-05-10",
+    "licence_issued_wilaya": "16",
+    "licence_category": "B",
+    "driver_birth_date": "1990-05-02",
+    "driver_habitual": true,
+    "driver_lives_with_insured": true,
+    "no_other_vehicle": true,
+    "other_make_type": "Stale Peugeot",
+    "other_plate": "bad-plate",
+    "other_insurer_name": "",
+    "other_driver_name": "Karim S.",
+    "circumstances": [
+      "8"
+    ],
+    "vehicle_kind": "car",
+    "gendarmerie_report": false,
+    "police_report": false,
+    "injuries": false,
+    "garage_place": "Hydra, Algiers",
+    "inspection_place": "Home garage",
+    "inspection_at": "2026-06-16 10:00",
+    "inspection_phone": "0550123456",
+    "declaration_accepted": true,
+    "signature": [
+      [
+        10,
+        20
+      ],
+      [
+        30,
+        40
+      ]
+    ]
+  },
+  "groups": {},
+  "evidenceSlots": {
+    "plate_closeup": [
+      "ev1"
+    ],
+    "scene_photos": [
+      "ev2",
+      "ev3"
+    ],
+    "damage_photos": [
+      "ev4",
+      "ev5"
+    ],
+    "constat_front": [
+      "ev6"
+    ],
+    "constat_back": [
+      "ev7"
+    ],
+    "other_driver_papers": [
+      "ev_stale"
+    ]
+  },
+  "expectedErrors": {},
+  "expectedPrunedSlots": {
+    "plate_closeup": [
+      "ev1"
+    ],
+    "scene_photos": [
+      "ev2",
+      "ev3"
+    ],
+    "damage_photos": [
+      "ev4",
+      "ev5"
+    ],
+    "constat_front": [
+      "ev6"
+    ],
+    "constat_back": [
+      "ev7"
+    ]
+  }
+}

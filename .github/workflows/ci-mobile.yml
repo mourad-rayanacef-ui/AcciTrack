@@ -1,0 +1,31 @@
+name: ci-mobile
+on: [push, pull_request]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - run: flutter pub get
+      - run: if grep -q 'build_runner' pubspec.yaml; then dart run build_runner build --delete-conflicting-outputs; fi   # Drift only
+      - run: flutter gen-l10n
+      - run: flutter analyze --fatal-infos --fatal-warnings
+      - run: dart run tool/check_imports.dart
+      - run: bash tool/check_no_gallery.sh
+      - run: bash tool/check_no_string_sql.sh
+      - run: dart run tool/lint_form_schema.dart assets/forms/claim_form.v1.json
+      - run: flutter test test/features/claims/domain/form_schema_parity_test.dart
+      - run: flutter test --coverage
+      - run: bash tool/check_coverage.sh 85
+      # The proto flavor is signed with the debug key so it installs on any phone.
+      - run: flutter build apk --release --flavor proto -t lib/main_proto.dart --dart-define-from-file=env/proto.json --android-skip-build-dependency-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: accitrack-proto-apk
+          path: apps/mobile/build/app/outputs/flutter-apk/app-proto-release.apk

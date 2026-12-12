@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn()       { return request.auth != null; }
+    function me()             { return request.auth.uid; }
+    function role()           { return request.auth.token.role; }
+    function isDriver()       { return signedIn() && role() == 'driver'; }
+    function isAdjuster()     { return signedIn() && role() == 'adjuster'; }
+    function isAdmin()        { return signedIn() && role() == 'admin'; }      // read-only role
+    function isStaffOrAdmin() { return isAdjuster() || isAdmin(); }
+    function isTow()          { return signedIn() && role() == 'tow_driver'; }
+    function sameInsurer(id)  { return signedIn() && request.auth.token.insurerId == id; }
+    function onlyChanges(keys){ return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function isPlate(v)       { return v is string && v.matches('^[0-9]{5}-[0-9]{3}-[0-9]{2}$'); }
+
+    // Claim access. The light claim document carries driverUid and insurerId so one get() is enough.
+    function claimData(id)    { return get(/databases/$(database)/documents/claims/$(id)).data; }
+    function canReadClaim(c)  { return signedIn() && (c.driverUid == me() || (isStaffOrAdmin() && sameInsurer(c.insurerId))); }
+    function canReadChat(c)   { return signedIn() && (c.driverUid == me() || (isAdjuster() && sameInsurer(c.insurerId))); }
+
+    // ---------- users ----------
+    match /users/{uid} {
+      allow read: if signedIn() && me() == uid;
+      allow update: if signedIn() && me() == uid && onlyChanges(['displayName', 'locale', 'updatedAt']);
+      allow create, delete: if false;                                   // completeProfile / deleteAccount only
+      match /devices/{deviceId}       { allow read: if signedIn() && me() == uid; allow write: if false; }
+      match /notifications/{id} {
+        allow read: if signedIn() && me() == uid;
+        allow update: if signedIn() && me() == uid && onlyChanges(['readAt']);
+        allow create, delete: if false;
+      }
+      match /subscription/{doc}       { allow read: if signedIn() && me() == uid; allow write: if false; }
+    }
+
+    // ---------- reference data (read only for every signed-in user) ----------
+    match /plans/{id}                 { allow read: if signedIn(); allow write: if false; }
+    match /insurers/{id}              { allow read: if signedIn(); allow write: if false; }
+    match /branches/{id}              { allow read: if signedIn(); allow write: if false; }
+    match /formSchemas/{id}           { allow read: if signedIn(); allow write: if false;
+      match /versions/{v}             { allow read: if signedIn(); allow write: if false; } }
+
+    // ---------- vehicles (company/admin-written via website/Admin SDK; read-only for clients) ----------
+    match /vehicles/{id} {
+      allow read: if signedIn() && (resource.data.ownerUid == me() || (isStaffOrAdmin() && sameInsurer(resource.data.insurerId)));
+      allow write: if false;
+    }
+
+    // ---------- claims (server-written) ----------
+    match /claims/{claimId} {
+      allow read: if canReadClaim(resource.data);
+      allow write: if false;
+      match /sections/{doc}           { allow read: if canReadClaim(claimData(claimId)); allow write: if false; }
+      match /evidence/{eid}           { allow read: if canReadClaim(claimData(claimId)); allow write: if false; }
+      match /infoResponses/{id}       { allow read: if canReadClaim(claimData(claimId)); allow write: if false; }
+      match /events/{id}              { allow read: if canReadClaim(claimData(claimId)); allow write: if false; }
+      match /messages/{id}            { allow read: if canReadChat(claimData(claimId));  allow write: if false; }
+    }
+
+    // ---------- tow ----------
+    match /towProviders/{id}          { allow read: if signedIn() && resource.data.verified == true && resource.data.active == true; allow write: if false; }
+    match /towDriverState/{uid}       { allow read: if isTow() && me() == uid; allow write: if false; }
+    match /towRequests/{id} {
+      allow read: if signedIn() && (resource.data.driverUid == me() || resource.data.assignedDriverUid == me());
+      allow write: if false;
+    }
+
+    // ---------- statistics (admin and adjuster of the same insurer) ----------
+    match /stats/{id}                 { allow read: if isStaffOrAdmin() && sameInsurer(resource.data.insurerId); allow write: if false; }
+
+    // ---------- operational collections: no client access ----------
+    match /auditLogs/{id}             { allow read, write: if false; }
+    match /rateLimits/{id}            { allow read, write: if false; }
+    match /idempotency/{id}           { allow read, write: if false; }
+    match /counters/{id}              { allow read, write: if false; }
+    match /jobs/{id}                  { allow read, write: if false; }
+    match /failedJobs/{id}            { allow read, write: if false; }
+    match /geoCache/{id}              { allow read, write: if false; }
+    match /pendingSubscriptions/{id}  { allow read, write: if false; }
+
+    // ---------- default deny ----------
+    match /{document=**}              { allow read, write: if false; }
+  }
+}

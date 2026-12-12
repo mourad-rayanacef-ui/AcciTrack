@@ -1,0 +1,58 @@
+{
+  "name": "cond_any_one_true",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "a",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "key": "b",
+            "type": "boolean",
+            "required": true
+          },
+          {
+            "key": "station",
+            "type": "text",
+            "required": true,
+            "visibleIf": {
+              "any": [
+                {
+                  "field": "a",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "field": "b",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "a": false,
+    "b": true
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "station": "required"
+  }
+}

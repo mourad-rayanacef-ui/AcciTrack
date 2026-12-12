@@ -1,0 +1,35 @@
+{
+  "name": "req_location_missing_coords",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "loc",
+            "type": "location",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "loc": {
+      "address": "Algiers"
+    }
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "loc": "required"
+  }
+}

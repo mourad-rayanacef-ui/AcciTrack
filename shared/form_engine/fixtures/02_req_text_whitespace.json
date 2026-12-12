@@ -1,0 +1,33 @@
+{
+  "name": "req_text_whitespace",
+  "now": "2026-06-15T14:30:00Z",
+  "schema": {
+    "schemaId": "fixture_schema",
+    "version": 1,
+    "status": "published",
+    "sections": [
+      {
+        "key": "s1",
+        "step": 1,
+        "title": {
+          "en": "S1"
+        },
+        "items": [
+          {
+            "key": "full_name",
+            "type": "text",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "answers": {
+    "full_name": "   "
+  },
+  "groups": {},
+  "evidenceSlots": {},
+  "expectedErrors": {
+    "full_name": "required"
+  }
+}
