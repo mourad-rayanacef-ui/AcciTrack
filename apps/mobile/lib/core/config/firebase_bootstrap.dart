@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_storage/firebase_storage.dart';
+import 'package:mobile/core/config/app_env.dart';
 import 'package:mobile/core/config/firebase_options_dev.dart';
 import 'package:mobile/core/logging/crash_reporter.dart';
 import 'package:mobile/core/notifications/push_gateway.dart';
@@ -28,45 +29,52 @@ Future<FirebaseBootstrapResult> initFirebaseForFlavor(String flavor) async {
     );
   }
 
+  final hasEmulator = AppEnv.emulatorHost.isNotEmpty;
+  if (!AppEnv.useFirebaseEnv && !hasEmulator) {
+    return const FirebaseBootstrapResult(
+      crashReporter: NoopCrashReporter(),
+      remoteConfigService: LocalRemoteConfigService(),
+    );
+  }
+
   if (flavor == 'dev') {
     await Firebase.initializeApp(
       options: FirebaseOptionsDev.currentPlatform,
     );
     FirebaseMessaging.onBackgroundMessage(accitrackFcmBackgroundHandler);
 
-    const emulatorHost = String.fromEnvironment(
-      'EMULATOR_HOST',
-      defaultValue: '127.0.0.1',
-    );
-    await FirebaseAuth.instance.useAuthEmulator(
-      emulatorHost,
-      9099,
-      automaticHostMapping: false,
-    );
-    await FirebaseAuth.instance.setSettings(
-      appVerificationDisabledForTesting: true,
-      forceRecaptchaFlow: false,
-    );
-    FirebaseFirestore.instance.settings = const Settings(
-      persistenceEnabled: true,
-      cacheSizeBytes: 50 * 1024 * 1024,
-    );
-    FirebaseFirestore.instance.useFirestoreEmulator(
-      emulatorHost,
-      8085,
-      automaticHostMapping: false,
-    );
-    FirebaseFunctions.instanceFor(region: 'africa-south1')
-        .useFunctionsEmulator(
-      emulatorHost,
-      5001,
-      automaticHostMapping: false,
-    );
-    await FirebaseStorage.instance.useStorageEmulator(
-      emulatorHost,
-      9199,
-      automaticHostMapping: false,
-    );
+    if (hasEmulator) {
+      const emulatorHost = AppEnv.emulatorHost;
+      await FirebaseAuth.instance.useAuthEmulator(
+        emulatorHost,
+        9099,
+        automaticHostMapping: false,
+      );
+      await FirebaseAuth.instance.setSettings(
+        appVerificationDisabledForTesting: true,
+        forceRecaptchaFlow: false,
+      );
+      FirebaseFirestore.instance.settings = const Settings(
+        persistenceEnabled: true,
+        cacheSizeBytes: 50 * 1024 * 1024,
+      );
+      FirebaseFirestore.instance.useFirestoreEmulator(
+        emulatorHost,
+        8085,
+        automaticHostMapping: false,
+      );
+      FirebaseFunctions.instanceFor(region: 'africa-south1')
+          .useFunctionsEmulator(
+        emulatorHost,
+        5001,
+        automaticHostMapping: false,
+      );
+      await FirebaseStorage.instance.useStorageEmulator(
+        emulatorHost,
+        9199,
+        automaticHostMapping: false,
+      );
+    }
 
     return const FirebaseBootstrapResult(
       crashReporter: NoopCrashReporter(),

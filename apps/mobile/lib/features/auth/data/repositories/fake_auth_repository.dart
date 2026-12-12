@@ -13,6 +13,7 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   AuthUser? _currentUser;
+  String? _lastPhoneNumber;
   late final StreamController<AuthUser?> _controller;
 
   @override
@@ -37,6 +38,7 @@ class FakeAuthRepository implements AuthRepository {
         ValidationFailure({'phone': 'Invalid phone number format'}),
       );
     }
+    _lastPhoneNumber = phoneNumber;
     return const Ok('fake-verification-id-123456');
   }
 
@@ -49,15 +51,15 @@ class FakeAuthRepository implements AuthRepository {
       return const Err(AuthFailure('invalid_verification_code'));
     }
 
-    const user = AuthUser(
-      uid: 'usr_driver_test',
-      phone: '+213550123456',
+    final user = AuthUser(
+      uid: 'usr_driver_01',
+      phone: _lastPhoneNumber ?? '+213550123456',
       displayName: 'Karim Benali',
       hasCompletedProfile: true,
       consentVersion: 1,
     );
     emitUser(user);
-    return const Ok(user);
+    return Ok(user);
   }
 
   @override
@@ -78,11 +80,17 @@ class FakeAuthRepository implements AuthRepository {
       _ => UserRole.driver,
     };
 
+    final insurerId = switch (role) {
+      UserRole.adjuster || UserRole.admin => 'ins_atlas',
+      _ => null,
+    };
+
     final user = AuthUser(
       uid: 'usr_${normalized.toLowerCase()}',
       email: '$normalized@id.accitrack.app',
       displayName: 'Staff $normalized',
       role: role,
+      insurerId: insurerId,
       hasCompletedProfile: true,
       consentVersion: 1,
     );

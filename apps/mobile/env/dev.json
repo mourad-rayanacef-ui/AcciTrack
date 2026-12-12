@@ -3,5 +3,6 @@
   "FIREBASE_PROJECT_ID": "accitrack-dev",
   "FUNCTIONS_REGION": "africa-south1",
   "TILE_URL_TEMPLATE": "",
-  "EMULATOR_HOST": "192.168.100.209"
+  "EMULATOR_HOST": "",
+  "USE_FIREBASE": false
 }

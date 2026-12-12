@@ -16,7 +16,7 @@ import 'package:mobile/features/staff/domain/repositories/staff_claims_repositor
 import 'package:mobile/shared/domain/user_role.dart';
 
 final staffClaimsRepositoryProvider = Provider<StaffClaimsRepository>((ref) {
-  const env = AppEnv();
+  final env = ref.watch(appEnvProvider);
   final clock = ref.watch(clockProvider);
   if (env.useFakes) {
     return FakeStaffClaimsRepository(clock: clock);
@@ -28,14 +28,14 @@ final staffClaimsRepositoryProvider = Provider<StaffClaimsRepository>((ref) {
 });
 
 final staffInsurerIdProvider = Provider<String>((ref) {
-  const env = AppEnv();
+  final env = ref.watch(appEnvProvider);
   if (env.useFakes) return 'ins_atlas';
   final insurerId = ref.watch(sessionProvider.select((s) => s.insurerId));
   return insurerId ?? '';
 });
 
 final staffBranchIdProvider = Provider<String?>((ref) {
-  const env = AppEnv();
+  final env = ref.watch(appEnvProvider);
   if (env.useFakes) return null;
   return ref.watch(sessionProvider.select((s) => s.branchId));
 });

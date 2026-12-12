@@ -3,12 +3,22 @@ import 'package:mobile/core/config/app_env.dart';
 
 void main() {
   group('AppEnv', () {
-    test('defaults to proto flavor', () {
-      const env = AppEnv();
-      expect(AppEnv.flavor, 'proto');
-      expect(env.useFakes, isTrue);
+    test('proto disables both device features and remote firebase backend', () {
+      const env = AppEnv('proto');
       expect(env.isProto, isTrue);
-      expect(env.isProd, isFalse);
+      expect(env.useDeviceFeatures, isFalse);
+      expect(env.useFirebaseBackend, isFalse);
+      expect(env.useFakes, isTrue);
+    });
+
+    test(
+      'dev without USE_FIREBASE or EMULATOR_HOST enables device features only',
+      () {
+      const env = AppEnv('dev');
+      expect(env.isDev, isTrue);
+      expect(env.useDeviceFeatures, isTrue);
+      expect(env.useFirebaseBackend, isFalse);
+      expect(env.useFakes, isTrue);
     });
   });
 }

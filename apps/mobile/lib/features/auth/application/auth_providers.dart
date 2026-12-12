@@ -73,7 +73,7 @@ final class AuthSession {
 }
 
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  const env = AppEnv();
+  final env = ref.watch(appEnvProvider);
   if (env.useFakes) {
     return FakeAuthRepository();
   }
@@ -124,7 +124,7 @@ class SessionNotifier extends StateNotifier<AuthSession> {
                     : null,
               ),
         );
-      } else if (state.isAuthenticated && !const AppEnv().isProto) {
+      } else if (state.isAuthenticated && !_ref.read(appEnvProvider).isProto) {
         _clearUserScopedCaches();
         state = const AuthSession();
         _ref.read(currentRoleProvider.notifier).switchRole(UserRole.driver);

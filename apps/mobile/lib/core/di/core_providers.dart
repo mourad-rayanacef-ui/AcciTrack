@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -54,7 +55,7 @@ final inFlightDeduperProvider = Provider<InFlightDeduper>((ref) {
 final evidenceImageCacheProvider = Provider<EvidenceImageCache>((ref) {
   final env = ref.watch(appEnvProvider);
   return EvidenceImageCache(
-    rootDirProvider: env.useFakes ? () async => Directory.systemTemp : null,
+    rootDirProvider: env.isProto ? () async => Directory.systemTemp : null,
     clock: ref.watch(clockProvider),
     deduper: ref.watch(inFlightDeduperProvider),
   );
@@ -104,11 +105,16 @@ final vehiclesRepositoryProvider = Provider<VehiclesRepository>((ref) {
   final repo = DriftFirestoreVehiclesRepository(
     db: db,
     connectivity: connectivity,
+    enableRemoteSync: env.useFirebaseBackend,
   );
-  if (uid.isNotEmpty) {
-    repo.startSync(uid);
-  } else {
-    repo.startSync();
+  if (env.useFirebaseBackend) {
+    if (uid.isNotEmpty) {
+      repo.startSync(uid);
+    } else {
+      repo.startSync();
+    }
+  } else if (uid.isNotEmpty) {
+    unawaited(repo.seedLocalDemoIfEmpty(uid));
   }
   ref.onDispose(repo.stopSync);
   return repo;
@@ -139,7 +145,7 @@ final claimsRepositoryProvider = Provider<ClaimsRepository>((ref) {
 final claimDraftRepositoryProvider = Provider<ClaimDraftRepository>((ref) {
   final env = ref.watch(appEnvProvider);
   final clock = ref.watch(clockProvider);
-  if (env.useFakes) {
+  if (env.isProto) {
     final repo = FakeClaimDraftRepository(clock: clock);
     ref.onDispose(repo.dispose);
     return repo;
@@ -169,7 +175,7 @@ final formSchemaRepositoryProvider = Provider<FormSchemaRepository>((ref) {
 final storageRepositoryProvider = Provider<StorageRepository>((ref) {
   final env = ref.watch(appEnvProvider);
   final clock = ref.watch(clockProvider);
-  if (env.useFakes) {
+  if (env.isProto) {
     final seed = ref.watch(seedDataProvider);
     return FakeStorageRepository(seed, clock: clock);
   }
@@ -185,7 +191,7 @@ final storageRepositoryProvider = Provider<StorageRepository>((ref) {
 final sceneSessionRepositoryProvider = Provider<SceneSessionRepository>((ref) {
   final env = ref.watch(appEnvProvider);
   final clock = ref.watch(clockProvider);
-  if (env.useFakes) {
+  if (env.isProto) {
     return FakeSceneSessionRepository(clock: clock);
   }
   return DriftSceneSessionRepository(
@@ -217,7 +223,7 @@ final notificationsRepositoryProvider =
 final evidenceRetentionServiceProvider =
     Provider<EvidenceRetentionService>((ref) {
   final env = ref.watch(appEnvProvider);
-  if (env.useFakes) {
+  if (env.isProto) {
     return const NoopEvidenceRetentionService();
   }
   final db = ref.watch(appDatabaseProvider);
@@ -236,7 +242,7 @@ final deadlineNotificationServiceProvider =
     Provider<DeadlineNotificationService>((ref) {
   final env = ref.watch(appEnvProvider);
   final clock = ref.watch(clockProvider);
-  if (env.useFakes) {
+  if (env.isProto) {
     return FakeDeadlineNotificationService(clock: clock);
   }
   return LocalDeadlineNotificationService(clock: clock);

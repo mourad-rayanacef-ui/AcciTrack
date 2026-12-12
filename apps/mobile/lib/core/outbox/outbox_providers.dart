@@ -27,7 +27,7 @@ String submissionReceiptCacheKey(String draftId) =>
 
 final kvCacheStoreProvider = Provider<KvCacheStore?>((ref) {
   final env = ref.watch(appEnvProvider);
-  if (env.useFakes) return null;
+  if (env.isProto) return null;
   final db = ref.watch(appDatabaseProvider);
   final clock = ref.watch(clockProvider);
   return DriftKvCacheStore(db, clock: clock);
@@ -35,7 +35,7 @@ final kvCacheStoreProvider = Provider<KvCacheStore?>((ref) {
 
 final outboxRepositoryProvider = Provider<OutboxRepository>((ref) {
   final env = ref.watch(appEnvProvider);
-  if (env.useFakes) {
+  if (env.isProto) {
     final repo = FakeOutboxRepository();
     ref.onDispose(repo.dispose);
     return repo;

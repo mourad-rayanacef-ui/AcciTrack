@@ -15,14 +15,22 @@ final class AppEnv {
   static const functionsRegion =
       String.fromEnvironment('FUNCTIONS_REGION', defaultValue: 'africa-south1');
   static const tileUrl = String.fromEnvironment('TILE_URL_TEMPLATE');
+  static const emulatorHost = String.fromEnvironment('EMULATOR_HOST');
+  static const useFirebaseEnv = bool.fromEnvironment('USE_FIREBASE');
 
   String get currentFlavor => _overrideFlavor ?? activeFlavor;
 
-  bool get useFakes => currentFlavor == 'proto';
   bool get isProto => currentFlavor == 'proto';
   bool get isDev => currentFlavor == 'dev';
   bool get isStaging => currentFlavor == 'staging';
   bool get isProd => currentFlavor == 'prod';
+
+  bool get useDeviceFeatures => !isProto;
+
+  bool get useFirebaseBackend =>
+      !isProto && (useFirebaseEnv || emulatorHost.isNotEmpty);
+
+  bool get useFakes => !useFirebaseBackend;
 }
 
 final appEnvProvider = Provider<AppEnv>((ref) => const AppEnv());

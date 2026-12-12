@@ -425,7 +425,7 @@ class CameraController extends StateNotifier<CameraState> {
 
 final cameraSourceProvider = Provider.autoDispose<CameraSource>((ref) {
   final env = ref.watch(appEnvProvider);
-  final source = env.useFakes ? FakeCameraSource() : RealCameraSource();
+  final source = env.isProto ? FakeCameraSource() : RealCameraSource();
   ref.onDispose(source.dispose);
   return source;
 });
@@ -435,7 +435,7 @@ final evidenceCaptureFacadeProvider =
   final env = ref.watch(appEnvProvider);
   final cameraSource = ref.watch(cameraSourceProvider);
   final clock = ref.watch(clockProvider);
-  if (env.useFakes) {
+  if (env.isProto) {
     return FakeEvidenceCaptureFacade(
       cameraSource: cameraSource,
       storageRepository: ref.watch(storageRepositoryProvider),

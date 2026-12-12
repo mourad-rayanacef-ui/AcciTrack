@@ -929,7 +929,7 @@ class ClaimFormController extends StateNotifier<ClaimFormState> {
     res.when(
       ok: (launch) {
         final frozen = state.workingDraft.clone().copyWith(
-              status: _ref.read(appEnvProvider).isProto ? 'sent' : 'queued',
+              status: launch.isQueuedOffline ? 'queued' : 'sent',
               currentStep: 11,
               clientRequestId: launch.clientRequestId,
               updatedAt: _clock.now(),

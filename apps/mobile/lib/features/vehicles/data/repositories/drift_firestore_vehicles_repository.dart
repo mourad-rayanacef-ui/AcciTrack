@@ -19,29 +19,38 @@ class DriftFirestoreVehiclesRepository implements VehiclesRepository {
     FirebaseFunctions? functions,
     FirebaseAuth? auth,
     ConnectivityService? connectivity,
+    bool enableRemoteSync = true,
   })  : _db = db,
-        _firestore = firestore ?? FirebaseFirestore.instance,
+        _enableRemoteSync = enableRemoteSync,
+        _firestore =
+            firestore ?? (enableRemoteSync ? FirebaseFirestore.instance : null),
         _functions = functions ??
-            FirebaseFunctions.instanceFor(region: 'africa-south1'),
-        _auth = auth ?? FirebaseAuth.instance,
+            (enableRemoteSync
+                ? FirebaseFunctions.instanceFor(region: 'africa-south1')
+                : null),
+        _auth = auth ?? (enableRemoteSync ? FirebaseAuth.instance : null),
         _connectivity = connectivity;
 
   final AppDatabase _db;
-  final FirebaseFirestore _firestore;
-  final FirebaseFunctions _functions;
-  final FirebaseAuth _auth;
+  final bool _enableRemoteSync;
+  final FirebaseFirestore? _firestore;
+  final FirebaseFunctions? _functions;
+  final FirebaseAuth? _auth;
   final ConnectivityService? _connectivity;
 
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _syncSubscription;
 
-  String? get _currentUid => _auth.currentUser?.uid;
+  String? get _currentUid => _auth?.currentUser?.uid;
 
   void startSync([String? uid]) {
+    if (!_enableRemoteSync) return;
+    final firestore = _firestore;
+    if (firestore == null) return;
     final targetUid = uid ?? _currentUid;
     if (targetUid == null || targetUid.isEmpty) return;
 
     _syncSubscription?.cancel();
-    _syncSubscription = _firestore
+    _syncSubscription = firestore
         .collection('vehicles')
         .where('ownerUid', isEqualTo: targetUid)
         .snapshots()
@@ -91,6 +100,38 @@ class DriftFirestoreVehiclesRepository implements VehiclesRepository {
             ),
           );
     }
+  }
+
+  Future<void> seedLocalDemoIfEmpty(String uid) async {
+    if (uid.isEmpty) return;
+    final existing = await (_db.select(_db.vehicleTable)
+          ..where((t) => t.ownerUid.equals(uid))
+          ..limit(1))
+        .getSingleOrNull();
+    if (existing != null) return;
+
+    await _ensureInsurerExists('ins_atlas', 'SAA Assurance');
+    final now = DateTime.now();
+    await _db.into(_db.vehicleTable).insertOnConflictUpdate(
+          _mapVehicleToCompanion(
+            Vehicle(
+              id: 'veh_demo_01',
+              ownerUid: uid,
+              plate: '12345 116 16',
+              make: 'Toyota',
+              model: 'Corolla',
+              year: 2022,
+              insurerId: 'ins_atlas',
+              insurerName: 'SAA Assurance',
+              policyNumber: 'POL-2026-00421',
+              policyExpiry: now.add(const Duration(days: 240)),
+              verificationStatus: VehicleVerificationStatus.verified,
+              isPrimary: true,
+              createdAt: now,
+              updatedAt: now,
+            ),
+          ),
+        );
   }
 
   void stopSync() {
@@ -223,7 +264,7 @@ class DriftFirestoreVehiclesRepository implements VehiclesRepository {
   @override
   Future<Result<Vehicle>> saveVehicle(Vehicle vehicle) async {
     try {
-      final currentAuthUid = _auth.currentUser?.uid;
+      final currentAuthUid = _auth?.currentUser?.uid;
       final uid = (vehicle.ownerUid.isNotEmpty &&
               vehicle.ownerUid != 'usr_driver_01')
           ? vehicle.ownerUid
@@ -259,23 +300,24 @@ class DriftFirestoreVehiclesRepository implements VehiclesRepository {
             .write(const VehicleTableCompanion(isPrimary: Value(0)));
       }
 
-      final isOnline = _connectivity?.isConnected ?? true;
-      if (isOnline) {
-        try {
-          await _firestore
-              .collection('vehicles')
-              .doc(updatedVehicle.id)
-              .set(
-            _mapVehicleToFirestore(updatedVehicle),
-            SetOptions(merge: true),
-          );
-        } catch (_) {
-
+      final firestore = _firestore;
+      if (_enableRemoteSync && firestore != null) {
+        final isOnline = _connectivity?.isConnected ?? true;
+        if (isOnline) {
+          try {
+            await firestore
+                .collection('vehicles')
+                .doc(updatedVehicle.id)
+                .set(
+              _mapVehicleToFirestore(updatedVehicle),
+              SetOptions(merge: true),
+            );
+          } catch (_) {
+            await _enqueueOutboxSave(updatedVehicle);
+          }
+        } else {
           await _enqueueOutboxSave(updatedVehicle);
         }
-      } else {
-
-        await _enqueueOutboxSave(updatedVehicle);
       }
 
       return Ok(updatedVehicle);
@@ -286,6 +328,16 @@ class DriftFirestoreVehiclesRepository implements VehiclesRepository {
 
   @override
   Future<Result<void>> deleteVehicle(String id) async {
+    if (!_enableRemoteSync || _functions == null || _firestore == null) {
+      try {
+        await (_db.delete(_db.vehicleTable)..where((t) => t.id.equals(id)))
+            .go();
+        return const Ok(null);
+      } catch (e) {
+        return Err(DatabaseFailure(cause: e));
+      }
+    }
+
     final isOnline = _connectivity?.isConnected ?? true;
     if (!isOnline) {
       return const Err(
@@ -297,7 +349,6 @@ class DriftFirestoreVehiclesRepository implements VehiclesRepository {
     }
 
     try {
-
       final callable = _functions.httpsCallable('deleteVehicle');
       await callable.call<dynamic>({'vehicleId': id});
 

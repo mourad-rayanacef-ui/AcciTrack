@@ -8,7 +8,8 @@ import 'package:mobile/features/subscription/domain/entities/subscription_info.d
 import 'package:mobile/features/subscription/domain/repositories/subscription_repository.dart';
 
 final subscriptionRepositoryProvider = Provider<SubscriptionRepository>((ref) {
-  if (AppEnv.flavor == 'proto') {
+  final env = ref.watch(appEnvProvider);
+  if (env.useFakes) {
     return FakeSubscriptionRepository();
   }
   return FirebaseSubscriptionRepository();
